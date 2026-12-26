@@ -1,32 +1,29 @@
-# Thinula Nethsuka Production — Website
+# Thinula Nethsuka Production — v2.0 (Live Sync + Admin Panel)
 
-Official portfolio & booking website for **Thinula Nethsuka Production** (Photography, Cinematography, Aerial Droneography & Multi-Camera Live Broadcast Engineering, Gampaha, Sri Lanka).
+Official solo portfolio, interactive package explorer, quotation system, and Supabase-connected Admin Panel for **Thinula Nethsuka Production** (Founder & CEO: Thinula Nethsuka).
 
-Built as a fast, zero-dependency static HTML/CSS/JS site with **English / සිංහල** language switching, interactive portfolio lightbox, availability calendar, and WhatsApp quotation builder — ready for **GitHub + Cloudflare Pages**.
+## 1. GitHub + Cloudflare Pages Upload
 
----
+1. Extract this `.zip` file.
+2. Upload **all extracted files and folders** directly to the root of your GitHub repository (`github.com/thinulanethsukaproduction/Thinula/upload`).
+   - Make sure `index.html` and `admin.html` sit directly at the root (not inside an extra folder).
+3. Cloudflare Pages settings:
+   - **Production branch:** `main`
+   - **Framework preset:** `None`
+   - **Build command:** *(blank)*
+   - **Build output directory:** *(blank / `/`)*
 
-## GitHub සහ Cloudflare Pages හරහා Upload කරන ආකාරය (How to Deploy)
+## 2. Connect Supabase (Live Sync & Admin Panel)
 
-1. **ZIP එක Extract කරන්න**  
-   Extract `thinula-nethsuka-production-website.zip` on your computer.
-2. **GitHub එකට Upload කරන්න**  
-   Open `github.com/thinulanethsukaproduction/Thinula/upload` and drag **all extracted files and folders** (`index.html`, `css/`, `js/`, `images/`, `_headers`, `README.md`) directly into the upload area (make sure `index.html` is at the top level of the repository, not inside an extra folder).  
-   Click **Commit changes**.
-3. **Cloudflare Pages හි Connect කරන්න**  
-   - Go to **Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git**.
-   - Select your `Thinula` repository.
-   - **Framework preset**: `None`
-   - **Build command**: *(leave blank)*
-   - **Build output directory**: `/` (or leave blank)
-   - Click **Save and Deploy**.
+1. Open your **Supabase Dashboard → SQL Editor**.
+2. Open `supabase-schema.sql` from this project, copy everything, paste into SQL Editor, and click **Run**.
+3. Go to **Authentication → Users → Add user → Create new user** to create your Admin email & password for `admin.html`.
+4. Go to **Project Settings → API** and copy:
+   - **Project URL**
+   - **anon / public key** *(Never use `service_role`!)*
+5. Open `js/config.js` and paste those two values into `SUPABASE_URL` and `SUPABASE_ANON_KEY`, then commit/upload `js/config.js` to GitHub.
+6. Visit `https://thinulanethsukaproduction.pages.dev/admin.html` and sign in!
 
-Your site will be live automatically every time you push or upload updates to GitHub!
+## 3. Update Email & Social Media Links
 
----
-
-## Customize Your Details
-
-- **Booked / Tentative Dates**: Open `js/app.js` and edit `BOOKED_DATES` and `TENTATIVE_DATES` arrays (format: `'YYYY-MM-DD'`).
-- **Email / Social Links**: Search for `info@thinulanethsukaproduction.lk` in `index.html` and replace with your active email address. Update social links in the footer if needed.
-- **Photos**: Replace files inside `images/` with your own real event photos using the exact same filenames (or add new items inside `portfolio-grid` in `index.html`).
+Open `js/config.js` and fill in your real `EMAIL`, `FACEBOOK_URL`, `YOUTUBE_URL`, and `TIKTOK_URL` whenever ready.

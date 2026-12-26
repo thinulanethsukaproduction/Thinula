@@ -1,270 +1,496 @@
-/* ==========================================================
-   Thinula Nethsuka Production — Interactive App Logic
-   Edit BOOKED_DATES and TENTATIVE_DATES below to update
-   your availability calendar (format: 'YYYY-MM-DD').
-   ========================================================== */
+/* =====================================================================
+   Thinula Nethsuka Production v2.0 — Main Frontend App
+   Connects to Supabase automatically when js/config.js has valid keys.
+   ===================================================================== */
 
-const WHATSAPP_NUMBER = '94706888055';
+const CFG = window.TN_CONFIG || {};
+const WA_NUM = CFG.WHATSAPP_NUMBER || '94706888055';
 
-const BOOKED_DATES = [
-  // Example: '2026-12-31'
-];
-
-const TENTATIVE_DATES = [
-  // Example: '2027-01-15'
-];
+let sb = null;
+if (window.supabase && CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY) {
+  sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY);
+}
 
 /* ---------- Bilingual Dictionary (EN / SI) ---------- */
 const I18N = {
   en: {
     nav_services: 'Services',
+    nav_packages: 'Packages',
     nav_about: 'About',
     nav_portfolio: 'Portfolio',
-    nav_availability: 'Availability',
-    nav_faq: 'FAQ',
-    nav_quote: 'Request a Quote',
-    hero_badge: 'Island-Wide Service · Sri Lanka',
-    hero_title_1: 'Precision in Every Frame.',
-    hero_title_2: 'Power in Every Live.',
-    hero_desc: 'Technical direction, multi-camera live broadcasting, editorial wedding photography, cinematography, and aerial drone production across Sri Lanka.',
-    hero_cta_quote: 'Request a Quote',
-    hero_cta_work: 'Explore Portfolio',
+    nav_reviews: 'Reviews',
+    nav_availability: 'Dates',
+    nav_quote: 'Request Quote',
+    hero_badge: 'Founder & CEO · Solo Production House',
+    hero_title_1: 'Young Vision.',
+    hero_title_2: 'Broadcast Precision.',
+    hero_desc: 'Led solely by Thinula Nethsuka — delivering Full HD, 4K & 8K visual production, editorial photography, droneography, and multi-camera live broadcasting across Sri Lanka.',
+    hero_cta_quote: 'Request Quotation',
+    hero_cta_pkg: 'Explore Packages',
     hero_cta_wa: 'WhatsApp Us',
-    pillar_1: 'Multi-Camera Live Switching',
-    pillar_2: 'OBS Broadcast Engineering',
-    pillar_3: 'Cinema & Wedding Coverage',
-    pillar_4: 'Aerial Drone Production',
-    services_eyebrow: 'What We Do',
-    services_title: 'Complete Visual & Live Broadcast Production',
-    services_subtitle: 'From high-pressure multi-camera live streams and corporate functions to timeless weddings, cultural festivals, and cinematic event films.',
-    srv1_tag: 'Live Broadcast',
-    srv1_title: 'Multi-Camera Live Production',
-    srv1_desc: 'Professional camera switching, OBS broadcast engineering, clean audio feeds, and reliable streaming to YouTube or Facebook. Setup depends on venue power and internet stability.',
-    srv2_tag: 'Photo Coverage',
-    srv2_title: 'Event & Wedding Photography',
-    srv2_desc: 'Editorial wedding coverage, pre-shoots, engagements, homecomings, cultural & religious ceremonies, birthdays, and school or corporate events.',
-    srv3_tag: 'Video Production',
-    srv3_title: 'Cinematography & Reels',
-    srv3_desc: 'Story-driven highlight films, full event documentaries, color-graded edits, and vertical reels optimized for Instagram, TikTok, and YouTube.',
-    srv4_tag: 'Droneography',
-    srv4_title: 'Aerial Drone Coverage',
-    srv4_desc: 'Cinematic aerial perspectives for venues, peraheras, outdoor celebrations, and landscapes. Subject to weather, flight safety, and CAASL/property permits.',
-    srv_cta: 'Request a Quote →',
-    srv_notice: 'Custom quotations are tailored per event. Message us on WhatsApp (+94 70 688 8055) for exact dates, coverage hours, and confirmation.',
-    about_eyebrow: 'The Director Behind the Desk',
-    about_title: 'Thinula Nethsuka',
-    about_role: 'Founder · Technical Director & Head of Live Production',
-    about_desc: 'Combining technical broadcast precision with visual storytelling. Based in Gampaha and operating island-wide, Thinula Nethsuka Production delivers dependable multi-camera switching, live streaming, cinematography, and photography for celebrations and major productions across Sri Lanka.',
-    portfolio_eyebrow: 'Selected Work',
-    portfolio_title: 'Portfolio Gallery',
-    portfolio_subtitle: 'Filter by production discipline or click any image to inspect full screen.',
-    f_all: 'All Work',
-    f_live: 'Live Production',
-    f_wedding: 'Weddings',
-    f_cinema: 'Cinema',
-    f_cultural: 'Cultural',
-    f_drone: 'Drone',
-    cal_eyebrow: 'Schedule',
+    services_eyebrow: 'Core Disciplines',
+    services_title: 'Built for Clarity at Every Resolution',
+    services_subtitle: 'All coverages are quoted individually based on hours, camera count, and resolution requirements — never one-size-fits-all pricing.',
+    pkg_eyebrow: 'Tailored Collections',
+    pkg_title: 'Packages & Coverage Options',
+    pkg_subtitle: 'Select a collection tab, then click any package to inspect full inclusions. All packages are quoted on request via WhatsApp.',
+    tab_wedding: 'Wedding Collection',
+    tab_general: 'General Events',
+    about_eyebrow: 'Founder & CEO',
+    about_desc: 'I am Thinula Nethsuka — the Founder & CEO driving Thinula Nethsuka Production. With 3–4+ years of hands-on experience in both live broadcast engineering and creative visual storytelling, I bring young energy, certified technical discipline, and calm execution to every camera, switcher, and shoot.',
+    portfolio_eyebrow: 'Real Frames · Zero Stock',
+    portfolio_title: 'Selected Work & Gear',
+    portfolio_subtitle: 'Authentic frames captured on real Sri Lankan productions and live broadcast setups.',
+    rev_eyebrow: 'Google & Client Feedback',
+    rev_title: 'Verified Client Reviews',
+    rev_subtitle: 'Only genuine, admin-verified reviews are published here.',
+    cal_eyebrow: 'Live Schedule',
     cal_title: 'Date Availability',
-    cal_subtitle: 'Displayed in Sri Lanka time (Asia/Colombo). Click any available date to pre-fill the quotation form below.',
-    cal_leg_avail: 'Available',
-    cal_leg_tent: 'Tentative',
-    cal_leg_booked: 'Booked',
-    cal_note: 'Submitting an inquiry prepares a WhatsApp draft and does not automatically reserve a date until confirmed.',
-    quote_eyebrow: 'Get In Touch',
-    quote_title: 'Request a Custom Quotation',
-    quote_subtitle: 'Share your event details below. We will open a ready-to-send WhatsApp draft directly to our studio desk.',
-    qi_title: 'Direct Studio Contact',
-    qi_desc: 'Reach out directly for availability checks, custom multi-camera technical riders, or urgent event inquiries.',
-    q_submit: 'Prepare WhatsApp Quotation Draft',
-    faq_eyebrow: 'Questions',
-    faq_title: 'Frequently Asked Questions',
-    faq_subtitle: 'Quick answers about booking, live production setups, drone rules, and delivery.',
-    footer_bio: 'Sri Lankan photography, cinematography, aerial drone coverage, and multi-camera live broadcast production studio based in Gampaha.',
+    cal_subtitle: 'Sri Lanka time (Asia/Colombo). Click an available green date to pre-fill your quotation request.',
+    quote_eyebrow: 'Custom Quotation',
+    quote_title: 'Request Your Tailored Quote',
+    quote_subtitle: 'No fixed prices displayed — submit your event specs to receive a direct quotation on WhatsApp (+94 70 688 8055).',
   },
   si: {
     nav_services: 'සේවාවන්',
-    nav_about: 'අප ගැන',
+    nav_packages: 'පැකේජ',
+    nav_about: 'මා ගැන',
     nav_portfolio: 'නිර්මාණ',
-    nav_availability: 'දින වෙන්කිරීම්',
-    nav_faq: 'ප්‍රශ්න',
+    nav_reviews: 'අදහස්',
+    nav_availability: 'දින',
     nav_quote: 'මිල ගණන්',
-    hero_badge: 'දිවයින පුරා සේවාව · ශ්‍රී ලංකාව',
-    hero_title_1: 'සෑම රූපරාමුවකම නිරවද්‍යතාවය.',
-    hero_title_2: 'සෑම සජීවී විකාශනයකම ශක්තිය.',
-    hero_desc: 'ශ්‍රී ලංකාව පුරා උසස් තත්ත්වයේ බහු-කැමරා සජීවී විකාශන (Live Production), විවාහ ඡායාරූපකරණය, සිනමාකරණය සහ ඩ්‍රෝන් නිෂ්පාදන සේවාවන්.',
+    hero_badge: 'නිර්මාතෘ සහ CEO · තනිව මෙහෙයවන නිෂ්පාදන ආයතනය',
+    hero_title_1: 'තරුණ දැක්ම.',
+    hero_title_2: 'විකාශන නිරවද්‍යතාවය.',
+    hero_desc: 'Thinula Nethsuka විසින් තනිව මෙහෙයවන — Full HD, 4K සහ 8K දෘශ්‍ය නිෂ්පාදන, ඡායාරූපකරණය, ඩ්‍රෝන් ආවරණය සහ බහු-කැමරා සජීවී විකාශන සේවාවන්.',
     hero_cta_quote: 'මිල ගණන් විමසන්න',
-    hero_cta_work: 'නිර්මාණ බලන්න',
+    hero_cta_pkg: 'පැකේජ බලන්න',
     hero_cta_wa: 'WhatsApp පණිවිඩයක්',
-    pillar_1: 'බහු-කැමරා සජීවී ස්විචින්',
-    pillar_2: 'OBS සජීවී විකාශන ඉංජිනේරුකරණය',
-    pillar_3: 'සිනමා හා විවාහ ආවරණය',
-    pillar_4: 'ගුවන් ඩ්‍රෝන් නිෂ්පාදනය',
-    services_eyebrow: 'අපගේ සේවාවන්',
-    services_title: 'සම්පූර්ණ දෘශ්‍ය හා සජීවී විකාශන නිෂ්පාදනය',
-    services_subtitle: 'විවාහ මංගල්‍යයන්, සංස්කෘතික හා ආගමික උත්සව, පාසල් සහ ආයතනික උත්සව සඳහා වෘත්තීය නිෂ්පාදන සේවාවන්.',
-    srv1_tag: 'සජීවී විකාශන',
-    srv1_title: 'බහු-කැමරා සජීවී නිෂ්පාදනය',
-    srv1_desc: 'වෘත්තීය කැමරා ස්විචින්, OBS විකාශන සැකසුම් සහ YouTube / Facebook සඳහා සුමට සජීවී විකාශනය. විදුලිබලය සහ අන්තර්ජාල ස්ථාවරත්වය මත පදනම් වේ.',
-    srv2_tag: 'ඡායාරූපකරණය',
-    srv2_title: 'උත්සව හා විවාහ ඡායාරූපකරණය',
-    srv2_desc: 'විවාහ උත්සව, පෙර-ඡායාරූප (Pre-shoot), විවාහ ගිවිසගැනීම්, හෝම්කමින්, ආගමික හා සංස්කෘතික උත්සව සහ ආයතනික උත්සව ආවරණය.',
-    srv3_tag: 'වීඩියෝ නිෂ්පාදනය',
-    srv3_title: 'සිනමාකරණය සහ Reels',
-    srv3_desc: 'උත්සව highlight වීඩියෝ, සම්පූර්ණ වාර්තා වැඩසටහන්, වර්ණ සංයෝජනය කළ සංස්කරණ සහ Instagram / TikTok / YouTube සඳහා Reels.',
-    srv4_tag: 'ඩ්‍රෝන් ආවරණය',
-    srv4_title: 'ගුවන් ඩ්‍රෝන් ඡායාරූපකරණය',
-    srv4_desc: 'උත්සව භූමි, පෙරහැර, එළිමහන් උත්සව සහ දර්ශනීය පසුබිම් සඳහා සිනමාත්මක ගුවන් දර්ශන. කාලගුණය සහ CAASL අවසර මත පදනම් වේ.',
-    srv_cta: 'මිල ගණන් විමසන්න →',
-    srv_notice: 'සෑම උත්සවයක් සඳහාම මිල ගණන් වෙන වෙනම සකස් කෙරේ. නිවැරදි තොරතුරු සඳහා WhatsApp (+94 70 688 8055) අමතන්න.',
-    about_eyebrow: 'අපගේ නිර්මාතෘ',
-    about_title: 'Thinula Nethsuka',
-    about_role: 'නිර්මාතෘ · තාක්ෂණික අධ්‍යක්ෂ සහ සජීවී විකාශන ප්‍රධානී',
-    about_desc: 'තාක්ෂණික විකාශන නිරවද්‍යතාවය සහ නිර්මාණශීලී දෘශ්‍ය කතන්දරකරණය එක්තැන් කරමින්, ගම්පහ කේන්ද්‍ර කරගෙන දිවයින පුරා උත්සව සඳහා විශ්වාසවන්ත බහු-කැමරා සජීවී විකාශන, සිනමාකරණය සහ ඡායාරූපකරණ සේවා සපයනු ලැබේ.',
-    portfolio_eyebrow: 'තෝරාගත් නිර්මාණ',
-    portfolio_title: 'නිර්මාණ එකතුව',
-    portfolio_subtitle: 'අංශය අනුව තෝරන්න හෝ රූපයක් මත ක්ලික් කර විශාල කර බලන්න.',
-    f_all: 'සියල්ල',
-    f_live: 'සජීවී විකාශන',
-    f_wedding: 'විවාහ',
-    f_cinema: 'සිනමා',
-    f_cultural: 'සංස්කෘතික',
-    f_drone: 'ඩ්‍රෝන්',
-    cal_eyebrow: 'කාලසටහන',
+    services_eyebrow: 'ප්‍රධාන අංශ',
+    services_title: 'ඕනෑම Resolution එකකින් ඉහළම තත්ත්වය',
+    services_subtitle: 'සෑම උත්සවයක්ම කාලය, කැමරා ගණන සහ අවශ්‍යතාවය අනුව වෙන වෙනම ඇස්තමේන්තු කරනු ලැබේ.',
+    pkg_eyebrow: 'විශේෂ පැකේජ එකතුව',
+    pkg_title: 'පැකේජ සහ ආවරණ විස්තර',
+    pkg_subtitle: 'Wedding හෝ General Events තෝරා, ඕනෑම පැකේජයක් මත ක්ලික් කර සම්පූර්ණ විස්තර බලන්න. මිල ගණන් WhatsApp හරහා ලබාගත හැක.',
+    tab_wedding: 'Wedding Collection',
+    tab_general: 'General Events',
+    about_eyebrow: 'නිර්මාතෘ සහ CEO',
+    about_desc: 'මම Thinula Nethsuka — Thinula Nethsuka Production හි නිර්මාතෘ සහ CEO. වසර 3–4+ ප්‍රායෝගික අත්දැකීම් සමඟ ඡායාරූපකරණය, වීඩියෝකරණය, සංස්කරණය සහ බහු-කැමරා සජීවී විකාශන ක්ෂේත්‍රයන්හි තරුණ ජවය සහ නිවැරදි තාක්ෂණික දැනුම මුසු කරමින් සෑම උත්සවයක්ම සාර්ථකව නිම කරමි.',
+    portfolio_eyebrow: 'සැබෑ නිර්මාණ',
+    portfolio_title: 'තෝරාගත් ඡායාරූප හා උපකරණ',
+    portfolio_subtitle: 'සැබෑ උත්සව සහ සජීවී විකාශනවලදී ලබාගත් අව්‍යාජ ඡායාරූප.',
+    rev_eyebrow: 'සේවාදායක අදහස්',
+    rev_title: 'Verified Client Reviews',
+    rev_subtitle: 'පරිපාලක විසින් තහවුරු කළ සැබෑ අදහස් පමණක් මෙහි පළ කෙරේ.',
+    cal_eyebrow: 'සජීවී කාලසටහන',
     cal_title: 'දින පවතින ආකාරය',
-    cal_subtitle: 'ශ්‍රී ලංකා වේලාව අනුව (Asia/Colombo). පහත මිල ගණන් පෝරමයට දිනය ඇතුළත් කිරීමට ලබාගත හැකි දිනයක් මත ක්ලික් කරන්න.',
-    cal_leg_avail: 'ලබාගත හැක',
-    cal_leg_tent: 'තාවකාලිකව වෙන්කළ',
-    cal_leg_booked: 'වෙන්කර ඇත',
-    cal_note: 'පෝරමය යොමු කිරීමෙන් WhatsApp පණිවිඩයක් සකස් වන අතර, අප විසින් තහවුරු කරන තුරු දිනය ස්වයංක්‍රීයව වෙන් නොවේ.',
-    quote_eyebrow: 'සම්බන්ධ වන්න',
-    quote_title: 'මිල ගණන් ඇස්තමේන්තුවක් ලබාගන්න',
-    quote_subtitle: 'ඔබගේ උත්සවයේ විස්තර පහතින් ඇතුළත් කරන්න. WhatsApp හරහා කෙලින්ම යැවීමට පණිවිඩයක් සකස් වේ.',
-    qi_title: 'ස්ටුඩියෝ සම්බන්ධතා',
-    qi_desc: 'දින වෙන්කිරීම්, සජීවී විකාශන තාක්ෂණික විස්තර හෝ හදිසි උත්සව විමසීම් සඳහා කෙලින්ම අමතන්න.',
-    q_submit: 'WhatsApp පණිවිඩය සකස් කරන්න',
-    faq_eyebrow: 'නිතර අසන ප්‍රශ්න',
-    faq_title: 'වැදගත් තොරතුරු',
-    faq_subtitle: 'වෙන්කිරීම්, සජීවී විකාශන සැකසුම්, ඩ්‍රෝන් නීති සහ භාරදීමේ කාලයන් පිළිබඳ විස්තර.',
-    footer_bio: 'ගම්පහ කේන්ද්‍ර කරගත් ඡායාරූපකරණය, සිනමාකරණය, ඩ්‍රෝන් ආවරණය සහ බහු-කැමරා සජීවී විකාශන නිෂ්පාදන ආයතනය.',
+    cal_subtitle: 'ශ්‍රී ලංකා වේලාව (Asia/Colombo). පෝරමය පිරවීමට කොළ පාට දිනයක් මත ක්ලික් කරන්න.',
+    quote_eyebrow: 'මිල ඇස්තමේන්තුව',
+    quote_title: 'ඔබේ උත්සවයට ගැලපෙන මිල ගණන් විමසන්න',
+    quote_subtitle: 'ස්ථාවර මිල පෙන්වන්නේ නැත — විස්තර යවා WhatsApp (+94 70 688 8055) හරහා කෙලින්ම quotation එක ලබාගන්න.',
   }
 };
 
 let currentLang = 'en';
-
-function applyLanguage(lang) {
-  currentLang = lang;
-  const dict = I18N[lang];
+document.getElementById('langToggle')?.addEventListener('click', () => {
+  currentLang = currentLang === 'en' ? 'si' : 'en';
   document.querySelectorAll('[data-i18n]').forEach((el) => {
-    const key = el.getAttribute('data-i18n');
-    if (dict[key]) el.textContent = dict[key];
+    const val = I18N[currentLang][el.getAttribute('data-i18n')];
+    if (val) el.textContent = val;
   });
-  const toggleBtn = document.getElementById('langToggle');
-  if (toggleBtn) toggleBtn.textContent = lang === 'en' ? 'සිංහල' : 'EN';
-  document.documentElement.lang = lang === 'en' ? 'en' : 'si';
+  document.getElementById('langToggle').textContent = currentLang === 'en' ? 'සිංහල' : 'EN';
+});
+
+/* ---------- Mobile Nav ---------- */
+const navbar = document.getElementById('navbar');
+document.getElementById('mobileToggle')?.addEventListener('click', () => navbar.classList.toggle('menu-open'));
+document.querySelectorAll('.nav-links a').forEach((a) => a.addEventListener('click', () => navbar.classList.remove('menu-open')));
+
+/* ---------- Original Package Collections (Zero Prices Shown) ---------- */
+const PACKAGES = {
+  wedding: [
+    {
+      id: 'w-silver',
+      tier: 'Wedding Tier 01',
+      name: 'Silver Coverage',
+      summary: 'Clean, focused coverage for intimate wedding celebrations.',
+      resolution: 'Full HD / 4K Option',
+      inclusions: [
+        'Full event ceremony photography',
+        'Single-camera cinematic highlight film',
+        'Online private photo gallery delivery',
+        'Color-graded digital master files',
+        'Direct WhatsApp coordination',
+        'Custom coverage hours on request'
+      ]
+    },
+    {
+      id: 'w-gold',
+      tier: 'Wedding Tier 02',
+      name: 'Gold Coverage',
+      summary: 'Balanced photography and cinematography for full-day weddings.',
+      resolution: '4K Cinema Workflow',
+      inclusions: [
+        'Full-day editorial wedding photography',
+        '4K cinematic highlight film & teaser',
+        'Social-ready vertical reels',
+        'Dedicated audio capture for key vows',
+        'Enhanced portrait retouching',
+        'Custom album layout options'
+      ]
+    },
+    {
+      id: 'w-platinum',
+      tier: 'Wedding Tier 03',
+      name: 'Platinum Coverage',
+      summary: 'Flagship multi-angle coverage with optional aerial & live add-ons.',
+      resolution: '4K / 8K Option',
+      inclusions: [
+        'Extended multi-angle photography coverage',
+        '4K / 8K cinematic documentary + highlight',
+        'Same-day teaser / express social reels',
+        'Aerial drone coverage (permit permitting)',
+        'Optional live stream feed for overseas family',
+        'Priority post-production grading & editing'
+      ]
+    },
+    {
+      id: 'w-preshoot',
+      tier: 'Wedding Tier 04',
+      name: 'Pre-Shoot & Engagement',
+      summary: 'Story-driven outdoor or studio couple session before the big day.',
+      resolution: '4K Cinema Option',
+      inclusions: [
+        'Location scouting & lighting planning',
+        'Full editorial portrait photography set',
+        'Short cinematic save-the-date reel',
+        'Retouched high-resolution gallery',
+        'Drone aerial establishing shots (optional)',
+        'Flexible golden-hour scheduling'
+      ]
+    },
+    {
+      id: 'w-homecoming',
+      tier: 'Wedding Tier 05',
+      name: 'Homecoming & Reception',
+      summary: 'Vibrant evening celebration coverage with stage & dance energy.',
+      resolution: '4K Low-Light Setup',
+      inclusions: [
+        'Low-light fast-prime lens photography',
+        'Reception highlight edit & vertical reel',
+        'Couple portraits & family group coverage',
+        'Stage lighting & ambience capture',
+        'Optional live feed to family abroad',
+        'Fast digital preview turnaround'
+      ]
+    },
+    {
+      id: 'w-suite',
+      tier: 'Wedding Tier 06',
+      name: 'Complete Multi-Day Suite',
+      summary: 'Bespoke coverage combining pre-shoot, wedding, homecoming & more.',
+      resolution: 'Full HD / 4K / 8K',
+      inclusions: [
+        'Custom bundled coverage across all days',
+        'Dedicated photography & cinema pipeline',
+        'Aerial drone & multi-camera live options',
+        'Unified color grading across every film',
+        'Full master archive backup',
+        'Tailored technical rider & quote'
+      ]
+    }
+  ],
+  general: [
+    {
+      id: 'g-cultural',
+      tier: 'Event 01',
+      name: 'Cultural & Religious',
+      summary: 'Peraheras, Pirith, Katina, Almsgivings & traditional ceremonies.',
+      resolution: 'Full HD / 4K Live',
+      inclusions: [
+        'Respectful low-light ceremony photography',
+        'Multi-camera live broadcasting to YouTube/FB',
+        'Clean mixer-fed audio capture',
+        'Highlight film & archive recording',
+        'Aerial drone views (permit permitting)',
+        'Island-wide scheduling'
+      ]
+    },
+    {
+      id: 'g-school',
+      tier: 'Event 02',
+      name: 'School & Academic',
+      summary: 'Prize givings, sports meets, concerts & annual functions.',
+      resolution: 'Full HD / 4K Stream',
+      inclusions: [
+        'Multi-camera stage & audience switching',
+        'Live broadcast with graphics/titles',
+        'Event photography & award stage stills',
+        'Full-length documentary archive',
+        'Quick highlight reel for social channels',
+        'Tailored academic quotations'
+      ]
+    },
+    {
+      id: 'g-corporate',
+      tier: 'Event 03',
+      name: 'Corporate & Summits',
+      summary: 'Conferences, launches, AGMs, hybrid streams & brand events.',
+      resolution: 'Full HD / 4K / 8K',
+      inclusions: [
+        'Broadcast-grade OBS live switching',
+        'Speaker & panel audio feed integration',
+        'Branded lower-thirds & slide picture-in-picture',
+        'Corporate event stills & keynote reels',
+        'Redundant local recording backup',
+        'Venue power/network technical check'
+      ]
+    },
+    {
+      id: 'g-birthday',
+      tier: 'Event 04',
+      name: 'Birthdays & Family',
+      summary: 'Milestone birthdays, anniversaries & intimate family gatherings.',
+      resolution: '4K Cinema Option',
+      inclusions: [
+        'Candid family & celebration photography',
+        'Short cinematic recap film',
+        'Decor, cake & toast highlights',
+        'Vertical reel ready for Instagram/TikTok',
+        'Fast online gallery delivery',
+        'Custom hours on request'
+      ]
+    },
+    {
+      id: 'g-concert',
+      tier: 'Event 05',
+      name: 'Concerts & DJ Nights',
+      summary: 'Live performances, outdoor festivals, stage lights & energy.',
+      resolution: '4K / 8K Option',
+      inclusions: [
+        'Dynamic stage & crowd cinematography',
+        'Optional multi-camera live broadcast',
+        'Low-light fast lens photography',
+        'High-energy promo aftermovie reel',
+        'Audio board feed sync',
+        'Aerial crowd shots (safety permitting)'
+      ]
+    },
+    {
+      id: 'g-opening',
+      tier: 'Event 06',
+      name: 'House Warmings & Openings',
+      summary: 'New homes, showrooms, studios & ribbon-cutting ceremonies.',
+      resolution: '4K Architecture',
+      inclusions: [
+        'Interior & exterior wide-angle stills',
+        'Ceremonial ribbon-cutting coverage',
+        'Promo walkthrough reel for business launch',
+        'Optional aerial exterior drone shots',
+        'Clean editing & color grading',
+        'Request custom quote on WhatsApp'
+      ]
+    }
+  ]
+};
+
+const pkgGridEl = document.getElementById('pkgGrid');
+const pkgDetailEl = document.getElementById('pkgDetail');
+const pkgTabs = document.querySelectorAll('.pkg-tab');
+let activeCollection = 'wedding';
+
+function renderPackageGrid() {
+  if (!pkgGridEl || !pkgDetailEl) return;
+  pkgDetailEl.classList.add('hidden');
+  pkgGridEl.classList.remove('hidden');
+  pkgGridEl.innerHTML = PACKAGES[activeCollection]
+    .map(
+      (p) => `
+      <article class="pkg-card" data-pkg-id="${p.id}">
+        <div>
+          <div class="pkg-tier">${p.tier}</div>
+          <h3>${p.name}</h3>
+          <p>${p.summary}</p>
+        </div>
+        <div class="pkg-card-foot">
+          <span style="color: var(--text-muted);">${p.resolution}</span>
+          <span class="quote-pill">View Details →</span>
+        </div>
+      </article>`
+    )
+    .join('');
+
+  pkgGridEl.querySelectorAll('.pkg-card').forEach((card) => {
+    card.addEventListener('click', () => openPackageDetail(card.getAttribute('data-pkg-id')));
+  });
 }
 
-/* ---------- Mobile Navigation ---------- */
-const navbar = document.getElementById('navbar');
-const mobileToggle = document.getElementById('mobileToggle');
-mobileToggle?.addEventListener('click', () => {
-  navbar.classList.toggle('menu-open');
-});
-document.querySelectorAll('.nav-links a').forEach((link) => {
-  link.addEventListener('click', () => navbar.classList.remove('menu-open'));
-});
+function openPackageDetail(pkgId) {
+  const pkg = PACKAGES[activeCollection].find((x) => x.id === pkgId);
+  if (!pkg) return;
+  const waMsg = encodeURIComponent(
+    `*Quotation Request — Thinula Nethsuka Production*\n\n• Collection: ${
+      activeCollection === 'wedding' ? 'Wedding Collection' : 'General Events'
+    }\n• Package: ${pkg.name}\n• Resolution: ${pkg.resolution}\n\nPlease share availability and a custom quotation.`
+  );
+  pkgGridEl.classList.add('hidden');
+  pkgDetailEl.classList.remove('hidden');
+  pkgDetailEl.innerHTML = `
+    <div class="pkg-detail-top">
+      <button type="button" class="btn btn-outline btn-sm" id="pkgBackBtn">← Back to ${
+        activeCollection === 'wedding' ? 'Wedding Collection' : 'General Events'
+      }</button>
+      <span class="res-badge">${pkg.resolution}</span>
+    </div>
+    <div class="pkg-tier" style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.14em;color:var(--accent-bright);margin-bottom:6px;">${pkg.tier}</div>
+    <h3>${pkg.name}</h3>
+    <p style="color:var(--text-muted);max-width:650px;">${pkg.summary} Pricing is customized per event — request your official quotation directly below.</p>
+    <ul class="pkg-detail-list">
+      ${pkg.inclusions.map((inc) => `<li>${inc}</li>`).join('')}
+    </ul>
+    <div class="pkg-detail-actions">
+      <a href="https://wa.me/${WA_NUM}?text=${waMsg}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">Request Quotation on WhatsApp</a>
+      <button type="button" class="btn btn-primary" id="pkgPrefillBtn">Fill Quotation Form</button>
+    </div>
+  `;
 
-/* ---------- Language Toggle ---------- */
-document.getElementById('langToggle')?.addEventListener('click', () => {
-  applyLanguage(currentLang === 'en' ? 'si' : 'en');
+  document.getElementById('pkgBackBtn')?.addEventListener('click', renderPackageGrid);
+  document.getElementById('pkgPrefillBtn')?.addEventListener('click', () => {
+    const pkgInput = document.getElementById('packageName');
+    if (pkgInput) pkgInput.value = `${activeCollection === 'wedding' ? 'Wedding' : 'General'} — ${pkg.name}`;
+    document.getElementById('quote')?.scrollIntoView({ behavior: 'smooth' });
+  });
+}
+
+pkgTabs.forEach((tab) => {
+  tab.addEventListener('click', () => {
+    pkgTabs.forEach((t) => t.classList.remove('active'));
+    tab.classList.add('active');
+    activeCollection = tab.getAttribute('data-collection');
+    renderPackageGrid();
+  });
 });
+renderPackageGrid();
 
-/* ---------- Portfolio Filtering ---------- */
-const filterButtons = document.querySelectorAll('.filter-btn');
-const portfolioItems = document.querySelectorAll('.portfolio-item');
+/* ---------- Portfolio Filter & Lightbox ---------- */
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+const lightboxCap = document.getElementById('lightboxCap');
 
-filterButtons.forEach((btn) => {
+function bindLightbox(container) {
+  container.querySelectorAll('.portfolio-item').forEach((item) => {
+    item.addEventListener('click', () => {
+      const img = item.querySelector('img');
+      const title = item.querySelector('h4')?.textContent || '';
+      const cat = item.querySelector('span')?.textContent || '';
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightboxCap.textContent = `${cat} — ${title}`;
+      lightbox.classList.add('open');
+    });
+  });
+}
+bindLightbox(document);
+
+document.querySelectorAll('.filter-btn').forEach((btn) => {
   btn.addEventListener('click', () => {
-    filterButtons.forEach((b) => b.classList.remove('active'));
+    document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
     btn.classList.add('active');
     const filter = btn.getAttribute('data-filter');
-    portfolioItems.forEach((item) => {
-      const cat = item.getAttribute('data-category');
-      if (filter === 'all' || cat === filter) {
-        item.classList.remove('hidden');
-      } else {
-        item.classList.add('hidden');
-      }
+    document.querySelectorAll('.portfolio-item').forEach((item) => {
+      const show = filter === 'all' || item.getAttribute('data-category') === filter;
+      item.classList.toggle('hidden', !show);
     });
   });
 });
 
-/* ---------- Portfolio Lightbox ---------- */
-const lightbox = document.getElementById('lightbox');
-const lightboxImg = document.getElementById('lightboxImg');
-const lightboxCap = document.getElementById('lightboxCap');
-const lightboxClose = document.getElementById('lightboxClose');
+document.getElementById('lightboxClose')?.addEventListener('click', () => lightbox.classList.remove('open'));
+lightbox?.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.classList.remove('open'); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') lightbox.classList.remove('open'); });
 
-portfolioItems.forEach((item) => {
-  item.addEventListener('click', () => {
-    const img = item.querySelector('img');
-    const title = item.querySelector('h4')?.textContent || '';
-    const cat = item.querySelector('span')?.textContent || '';
-    lightboxImg.src = img.src;
-    lightboxImg.alt = img.alt;
-    lightboxCap.textContent = `${cat} — ${title}`;
-    lightbox.classList.add('open');
-  });
-});
+/* ---------- Live Sync from Supabase (Dates, Reviews, Extra Portfolio) ---------- */
+let bookedDates = [...(CFG.FALLBACK_BOOKED_DATES || [])];
+let tentativeDates = [...(CFG.FALLBACK_TENTATIVE_DATES || [])];
 
-function closeLightbox() {
-  lightbox.classList.remove('open');
+async function syncLiveData() {
+  if (!sb) return;
+  try {
+    // 1. Availability
+    const { data: dates } = await sb.from('availability').select('event_date, status');
+    if (dates) {
+      bookedDates = dates.filter((d) => d.status === 'booked').map((d) => d.event_date);
+      tentativeDates = dates.filter((d) => d.status === 'tentative').map((d) => d.event_date);
+      renderCalendar();
+    }
+    // 2. Approved Reviews
+    const { data: revs } = await sb.from('reviews').select('*').eq('approved', true).order('created_at', { ascending: false });
+    const revWrap = document.getElementById('reviewsContainer');
+    if (revs && revs.length > 0 && revWrap) {
+      revWrap.innerHTML = `<div class="reviews-grid">${revs
+        .map(
+          (r) => `
+        <article class="review-card">
+          <div class="review-head">
+            <div class="review-stars">${'★'.repeat(r.rating || 5)}</div>
+            <span class="g-badge">${r.source || 'Google'} Verified</span>
+          </div>
+          <p>"${r.review_text}"</p>
+          <div class="review-author">
+            <strong>${r.client_name}</strong>
+            <span>${r.event_label || 'Client'}</span>
+          </div>
+        </article>`
+        )
+        .join('')}</div>`;
+    }
+    // 3. Dynamic Portfolio Additions
+    const { data: pItems } = await sb.from('portfolio_items').select('*').order('created_at', { ascending: false });
+    const pGrid = document.getElementById('portfolioGrid');
+    if (pItems && pItems.length > 0 && pGrid) {
+      const html = pItems
+        .map(
+          (p) => `
+        <div class="portfolio-item" data-category="${p.category}">
+          <img src="${p.image_url}" alt="${p.title}" loading="lazy" />
+          <div class="portfolio-caption">
+            <span>${p.category}</span>
+            <h4>${p.title}</h4>
+          </div>
+        </div>`
+        )
+        .join('');
+      pGrid.insertAdjacentHTML('afterbegin', html);
+      bindLightbox(pGrid);
+    }
+  } catch (err) {
+    console.warn('Supabase sync skipped:', err.message);
+  }
 }
-lightboxClose?.addEventListener('click', closeLightbox);
-lightbox?.addEventListener('click', (e) => {
-  if (e.target === lightbox) closeLightbox();
-});
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') closeLightbox();
-});
 
 /* ---------- Availability Calendar ---------- */
 const calMonthEl = document.getElementById('calMonth');
 const calDaysEl = document.getElementById('calDays');
-const prevMonthBtn = document.getElementById('prevMonth');
-const nextMonthBtn = document.getElementById('nextMonth');
-const eventDateInput = document.getElementById('eventDate');
-
-const MONTHS = [
-  'January', 'February', 'March', 'April', 'May', 'June',
-  'July', 'August', 'September', 'October', 'November', 'December'
-];
-
-let today = new Date();
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const today = new Date();
 let viewYear = today.getFullYear();
 let viewMonth = today.getMonth();
 let selectedDateStr = '';
 
-function pad(n) {
-  return String(n).padStart(2, '0');
-}
+function pad(n) { return String(n).padStart(2, '0'); }
 
 function renderCalendar() {
   if (!calMonthEl || !calDaysEl) return;
   calMonthEl.textContent = `${MONTHS[viewMonth]} ${viewYear}`;
   calDaysEl.innerHTML = '';
-
   const firstDay = new Date(viewYear, viewMonth, 1).getDay();
   const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
-
-  const todayMidnight = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  const todayMid = new Date(today.getFullYear(), today.getMonth(), today.getDate());
 
   for (let i = 0; i < firstDay; i++) {
     const empty = document.createElement('div');
     empty.className = 'cal-day empty';
     calDaysEl.appendChild(empty);
   }
-
   for (let d = 1; d <= daysInMonth; d++) {
     const dateObj = new Date(viewYear, viewMonth, d);
     const dateStr = `${viewYear}-${pad(viewMonth + 1)}-${pad(d)}`;
@@ -272,24 +498,15 @@ function renderCalendar() {
     cell.type = 'button';
     cell.textContent = d;
 
-    if (dateObj < todayMidnight) {
-      cell.className = 'cal-day past';
-      cell.disabled = true;
-    } else if (BOOKED_DATES.includes(dateStr)) {
-      cell.className = 'cal-day booked';
-      cell.disabled = true;
-      cell.title = 'Booked';
-    } else if (TENTATIVE_DATES.includes(dateStr)) {
-      cell.className = 'cal-day tentative';
-      cell.disabled = true;
-      cell.title = 'Tentative';
-    } else {
-      cell.className = 'cal-day available';
-      if (dateStr === selectedDateStr) cell.classList.add('selected');
-      cell.title = `Select ${dateStr}`;
+    if (dateObj < todayMid) { cell.className = 'cal-day past'; cell.disabled = true; }
+    else if (bookedDates.includes(dateStr)) { cell.className = 'cal-day booked'; cell.disabled = true; }
+    else if (tentativeDates.includes(dateStr)) { cell.className = 'cal-day tentative'; cell.disabled = true; }
+    else {
+      cell.className = 'cal-day available' + (dateStr === selectedDateStr ? ' selected' : '');
       cell.addEventListener('click', () => {
         selectedDateStr = dateStr;
-        if (eventDateInput) eventDateInput.value = dateStr;
+        const input = document.getElementById('eventDate');
+        if (input) input.value = dateStr;
         renderCalendar();
         document.getElementById('quote')?.scrollIntoView({ behavior: 'smooth' });
       });
@@ -298,87 +515,57 @@ function renderCalendar() {
   }
 }
 
-prevMonthBtn?.addEventListener('click', () => {
-  viewMonth--;
-  if (viewMonth < 0) {
-    viewMonth = 11;
-    viewYear--;
-  }
-  renderCalendar();
+document.getElementById('prevMonth')?.addEventListener('click', () => {
+  viewMonth--; if (viewMonth < 0) { viewMonth = 11; viewYear--; } renderCalendar();
 });
-
-nextMonthBtn?.addEventListener('click', () => {
-  viewMonth++;
-  if (viewMonth > 11) {
-    viewMonth = 0;
-    viewYear++;
-  }
-  renderCalendar();
+document.getElementById('nextMonth')?.addEventListener('click', () => {
+  viewMonth++; if (viewMonth > 11) { viewMonth = 0; viewYear++; } renderCalendar();
 });
-
 renderCalendar();
+syncLiveData();
 
-/* ---------- FAQ Accordion ---------- */
-document.querySelectorAll('.faq-q').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const item = btn.closest('.faq-item');
-    const answer = item.querySelector('.faq-a');
-    const isOpen = item.classList.contains('open');
-
-    document.querySelectorAll('.faq-item').forEach((other) => {
-      other.classList.remove('open');
-      other.querySelector('.faq-a').style.maxHeight = null;
-    });
-
-    if (!isOpen) {
-      item.classList.add('open');
-      answer.style.maxHeight = answer.scrollHeight + 'px';
-    }
-  });
-});
-
-/* ---------- Quotation Form -> WhatsApp Draft ---------- */
-const quoteForm = document.getElementById('quoteForm');
-const formStatus = document.getElementById('formStatus');
-
-quoteForm?.addEventListener('submit', (e) => {
+/* ---------- Quotation Form -> Supabase + WhatsApp Draft ---------- */
+document.getElementById('quoteForm')?.addEventListener('submit', async (e) => {
   e.preventDefault();
-  const fullName = document.getElementById('fullName').value.trim();
-  const phone = document.getElementById('phone').value.trim();
-  const email = document.getElementById('email').value.trim();
-  const eventType = document.getElementById('eventType').value;
-  const packageTier = document.getElementById('packageTier').value;
-  const eventDate = document.getElementById('eventDate').value;
-  const location = document.getElementById('location').value.trim();
-  const notes = document.getElementById('notes').value.trim();
+  const payload = {
+    full_name: document.getElementById('fullName').value.trim(),
+    phone: document.getElementById('phone').value.trim(),
+    email: document.getElementById('email').value.trim() || null,
+    event_type: document.getElementById('eventType').value,
+    package_name: document.getElementById('packageName').value.trim() || null,
+    event_date: document.getElementById('eventDate').value || null,
+    location: document.getElementById('location').value.trim(),
+    resolution: document.getElementById('resolution').value,
+    services: Array.from(document.querySelectorAll('input[name="services"]:checked')).map((el) => el.value),
+    notes: document.getElementById('notes').value.trim() || null
+  };
 
-  const checkedServices = Array.from(
-    document.querySelectorAll('input[name="services"]:checked')
-  ).map((el) => el.value);
+  if (sb) {
+    try { await sb.from('inquiries').insert([payload]); } catch (err) { console.warn(err); }
+  }
 
   const lines = [
-    '*Quotation Inquiry — Thinula Nethsuka Production*',
+    '*Quotation Request — Thinula Nethsuka Production*',
     '',
-    `• Name: ${fullName}`,
-    `• Contact: ${phone}`,
-    email ? `• Email: ${email}` : null,
-    `• Event Type: ${eventType}`,
-    `• Package Tier: ${packageTier}`,
-    `• Event Date: ${eventDate}`,
-    `• Location / City: ${location}`,
-    checkedServices.length ? `• Services: ${checkedServices.join(', ')}` : null,
-    notes ? `• Notes: ${notes}` : null,
-    '',
-    'Sent via official website.'
+    `• Name: ${payload.full_name}`,
+    `• Contact: ${payload.phone}`,
+    payload.email ? `• Email: ${payload.email}` : null,
+    `• Event Type: ${payload.event_type}`,
+    payload.package_name ? `• Package: ${payload.package_name}` : null,
+    `• Resolution: ${payload.resolution}`,
+    payload.event_date ? `• Date: ${payload.event_date}` : null,
+    `• Location: ${payload.location}`,
+    payload.services.length ? `• Services: ${payload.services.join(', ')}` : null,
+    payload.notes ? `• Notes: ${payload.notes}` : null,
   ].filter(Boolean);
 
-  const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
-  window.open(waUrl, '_blank', 'noopener,noreferrer');
+  window.open(`https://wa.me/${WA_NUM}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener,noreferrer');
 
-  if (formStatus) {
-    formStatus.textContent = currentLang === 'en'
-      ? 'WhatsApp draft opened! Please press send in WhatsApp to confirm your inquiry.'
-      : 'WhatsApp පණිවිඩය විවෘත විය! විමසීම තහවුරු කිරීමට WhatsApp තුළින් Send කරන්න.';
-    formStatus.classList.add('show');
+  const st = document.getElementById('formStatus');
+  if (st) {
+    st.textContent = sb
+      ? 'Saved to studio desk & WhatsApp draft opened!'
+      : 'WhatsApp quotation draft opened! Press Send in WhatsApp.';
+    st.classList.add('show');
   }
 });

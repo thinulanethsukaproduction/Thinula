@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — Thinula Nethsuka Production</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root { --bg:#08090c; --card:#13161d; --border:rgba(255,255,255,.09); --accent:#dab256; --text:#f3f4f6; --muted:#9ca3af; --red:#ef4444; --green:#22c55e; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--text); font-family:'Plus Jakarta Sans',system-ui,sans-serif; padding:24px; line-height:1.5; }
+    .wrap { max-width:1100px; margin:0 auto; }
+    .topbar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; padding-bottom:20px; border-bottom:1px solid var(--border); margin-bottom:24px; }
+    .topbar h1 { font-size:1.3rem; }
+    .btn { padding:9px 16px; border-radius:999px; border:1px solid var(--border); background:#1d212b; color:#fff; font-weight:600; font-size:.85rem; cursor:pointer; }
+    .btn-gold { background:var(--accent); color:#0b0c10; border-color:transparent; }
+    .btn-danger { background:rgba(239,68,68,.16); color:#fca5a5; border-color:rgba(239,68,68,.4); }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:22px; margin-bottom:20px; }
+    .tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px; }
+    .tab { padding:9px 16px; border-radius:999px; background:var(--card); border:1px solid var(--border); color:var(--muted); cursor:pointer; font-weight:600; font-size:.86rem; }
+    .tab.active { background:var(--accent); color:#0b0c10; border-color:transparent; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-bottom:16px; }
+    input, select, textarea { width:100%; padding:10px 12px; border-radius:8px; background:#0b0d12; border:1px solid var(--border); color:#fff; font-family:inherit; }
+    label { display:block; font-size:.8rem; color:var(--muted); margin-bottom:5px; }
+    table { width:100%; border-collapse:collapse; font-size:.86rem; }
+    th, td { text-align:left; padding:11px 10px; border-bottom:1px solid var(--border); }
+    th { color:var(--accent); font-size:.76rem; text-transform:uppercase; }
+    .hidden { display:none !important; }
+    .warn { background:rgba(245,158,11,.12); border:1px solid rgba(245,158,11,.4); padding:16px; border-radius:12px; margin-bottom:18px; font-size:.9rem; color:#fde68a; }
+    .row-actions { display:flex; gap:6px; flex-wrap:wrap; }
+    .stat strong { display:block; font-size:1.8rem; color:var(--accent); }
+    .stat span { font-size:.82rem; color:var(--muted); }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <h1>TN Production · Admin Panel</h1>
+    <div style="display:flex;gap:10px;align-items:center;">
+      <a href="index.html" class="btn">← Live Site</a>
+      <button id="logoutBtn" class="btn hidden">Sign Out</button>
+    </div>
+  </div>
+
+  <div id="configWarning" class="warn hidden">
+    Supabase is not connected yet. Open <code>js/config.js</code>, paste your <strong>SUPABASE_URL</strong> and public <strong>SUPABASE_ANON_KEY</strong>, run <code>supabase-schema.sql</code> in Supabase SQL Editor, then refresh this page.
+  </div>
+
+  <!-- Login Card -->
+  <div id="loginCard" class="card" style="max-width:420px;margin:60px auto;">
+    <h2 style="margin-bottom:8px;">Admin Sign In</h2>
+    <p style="color:var(--muted);font-size:.88rem;margin-bottom:18px;">Sign in with your Supabase Auth email & password.</p>
+    <form id="loginForm">
+      <div style="margin-bottom:12px;"><label>Email</label><input type="email" id="loginEmail" required /></div>
+      <div style="margin-bottom:16px;"><label>Password</label><input type="password" id="loginPass" required /></div>
+      <button type="submit" class="btn btn-gold" style="width:100%;">Sign In</button>
+      <p id="loginMsg" style="margin-top:10px;font-size:.84rem;color:#fca5a5;"></p>
+    </form>
+  </div>
+
+  <!-- Dashboard -->
+  <div id="dashboard" class="hidden">
+    <div class="grid">
+      <div class="card stat"><strong id="statInq">0</strong><span>Quotation Inquiries</span></div>
+      <div class="card stat"><strong id="statDates">0</strong><span>Marked Dates</span></div>
+      <div class="card stat"><strong id="statPort">0</strong><span>Uploaded Photos</span></div>
+      <div class="card stat"><strong id="statRev">0</strong><span>Approved Reviews</span></div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="inquiries">Inquiries</button>
+      <button class="tab" data-tab="dates">Availability Dates</button>
+      <button class="tab" data-tab="portfolio">Portfolio Upload</button>
+      <button class="tab" data-tab="reviews">Verified Reviews</button>
+    </div>
+
+    <!-- Inquiries Tab -->
+    <div id="tab-inquiries" class="card">
+      <h3 style="margin-bottom:14px;">Incoming Quotation Inquiries</h3>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>Client</th><th>Event</th><th>Date</th><th>Location</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="inqBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Availability Dates Tab -->
+    <div id="tab-dates" class="card hidden">
+      <h3 style="margin-bottom:14px;">Manage Availability Dates</h3>
+      <form id="dateForm" class="grid" style="align-items:end;">
+        <div><label>Date</label><input type="date" id="dDate" required /></div>
+        <div><label>Status</label><select id="dStatus"><option value="booked">Booked</option><option value="tentative">Tentative</option></select></div>
+        <div><label>Note (Optional)</label><input type="text" id="dNote" placeholder="e.g., Wedding at Gampaha" /></div>
+        <div><button type="submit" class="btn btn-gold" style="width:100%;">Save Date</button></div>
+      </form>
+      <table>
+        <thead><tr><th>Date</th><th>Status</th><th>Note</th><th></th></tr></thead>
+        <tbody id="dateBody"></tbody>
+      </table>
+    </div>
+
+    <!-- Portfolio Upload Tab -->
+    <div id="tab-portfolio" class="card hidden">
+      <h3 style="margin-bottom:14px;">Add Portfolio Photo</h3>
+      <form id="portForm" class="grid" style="align-items:end;">
+        <div><label>Title</label><input type="text" id="pTitle" required placeholder="e.g., Colombo Live Broadcast" /></div>
+        <div><label>Category</label><select id="pCat"><option value="live">live</option><option value="ceremony">ceremony</option><option value="camera">camera</option><option value="weddings">weddings</option><option value="drone">drone</option></select></div>
+        <div><label>Image File</label><input type="file" id="pFile" accept="image/*" required /></div>
+        <div><button type="submit" class="btn btn-gold" style="width:100%;">Upload Photo</button></div>
+      </form>
+      <p id="pMsg" style="font-size:.84rem;color:#86efac;margin-bottom:12px;"></p>
+      <table>
+        <thead><tr><th>Preview</th><th>Title</th><th>Category</th><th></th></tr></thead>
+        <tbody id="portBody"></tbody>
+      </table>
+    </div>
+
+    <!-- Reviews Tab -->
+    <div id="tab-reviews" class="card hidden">
+      <h3 style="margin-bottom:14px;">Add / Approve Verified Client Reviews</h3>
+      <form id="revForm" style="margin-bottom:20px;">
+        <div class="grid">
+          <div><label>Client Name</label><input type="text" id="rName" required /></div>
+          <div><label>Event Label</label><input type="text" id="rEvent" placeholder="e.g., Live Broadcast Client" /></div>
+          <div><label>Rating (1–5)</label><input type="number" id="rRating" min="1" max="5" value="5" /></div>
+          <div><label>Source</label><select id="rSource"><option value="Google">Google</option><option value="Facebook">Facebook</option><option value="WhatsApp">WhatsApp</option></select></div>
+        </div>
+        <div style="margin-bottom:12px;"><label>Review Text</label><textarea id="rText" rows="2" required></textarea></div>
+        <button type="submit" class="btn btn-gold">Add & Approve Review</button>
+      </form>
+      <table>
+        <thead><tr><th>Client</th><th>Rating</th><th>Review</th><th>Approved</th><th></th></tr></thead>
+        <tbody id="revBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script>
+  const CFG = window.TN_CONFIG || {};
+  const warn = document.getElementById('configWarning');
+  const loginCard = document.getElementById('loginCard');
+  const dash = document.getElementById('dashboard');
+  const logoutBtn = document.getElementById('logoutBtn');
+
+  let sb = null;
+  if (!CFG.SUPABASE_URL || !CFG.SUPABASE_ANON_KEY) {
+    warn.classList.remove('hidden');
+  } else {
+    sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY);
+    sb.auth.getSession().then(({ data }) => { if (data.session) showDash(); });
+  }
+
+  document.getElementById('loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!sb) return;
+    const { error } = await sb.auth.signInWithPassword({
+      email: document.getElementById('loginEmail').value.trim(),
+      password: document.getElementById('loginPass').value
+    });
+    if (error) document.getElementById('loginMsg').textContent = error.message;
+    else showDash();
+  });
+
+  logoutBtn.addEventListener('click', async () => { await sb.auth.signOut(); location.reload(); });
+
+  document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    ['inquiries','dates','portfolio','reviews'].forEach(id =>
+      document.getElementById('tab-' + id).classList.toggle('hidden', id !== t.dataset.tab)
+    );
+  }));
+
+  async function showDash() {
+    loginCard.classList.add('hidden');
+    dash.classList.remove('hidden');
+    logoutBtn.classList.remove('hidden');
+    await Promise.all([loadInquiries(), loadDates(), loadPortfolio(), loadReviews()]);
+  }
+
+  async function loadInquiries() {
+    const { data } = await sb.from('inquiries').select('*').order('created_at', { ascending: false });
+    document.getElementById('statInq').textContent = data?.length || 0;
+    document.getElementById('inqBody').innerHTML = (data || []).map(i => `
+      <tr>
+        <td><strong>${i.full_name}</strong><br><span style="color:var(--muted)">${i.phone}</span></td>
+        <td>${i.event_type}<br><span style="color:var(--muted)">${i.package_name || ''} · ${i.resolution || ''}</span></td>
+        <td>${i.event_date || '-'}</td>
+        <td>${i.location || '-'}</td>
+        <td><select onchange="updateInq('${i.id}', this.value)">
+          ${['new','quoted','confirmed','archived'].map(s => `<option ${i.status===s?'selected':''}>${s}</option>`).join('')}
+        </select></td>
+        <td class="row-actions">
+          <a class="btn" target="_blank" href="https://wa.me/${i.phone.replace(/\D/g,'').replace(/^0/,'94')}">WA</a>
+          <button class="btn btn-danger" onclick="delRow('inquiries','${i.id}',loadInquiries)">Del</button>
+        </td>
+      </tr>`).join('');
+  }
+  window.updateInq = async (id, status) => { await sb.from('inquiries').update({ status }).eq('id', id); };
+
+  async function loadDates() {
+    const { data } = await sb.from('availability').select('*').order('event_date');
+    document.getElementById('statDates').textContent = data?.length || 0;
+    document.getElementById('dateBody').innerHTML = (data || []).map(d => `
+      <tr><td>${d.event_date}</td><td>${d.status}</td><td>${d.note || ''}</td>
+      <td><button class="btn btn-danger" onclick="delDate('${d.event_date}')">Remove</button></td></tr>`).join('');
+  }
+  document.getElementById('dateForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    await sb.from('availability').upsert({
+      event_date: document.getElementById('dDate').value,
+      status: document.getElementById('dStatus').value,
+      note: document.getElementById('dNote').value.trim()
+    });
+    e.target.reset(); loadDates();
+  });
+  window.delDate = async (event_date) => { await sb.from('availability').delete().eq('event_date', event_date); loadDates(); };
+
+  async function loadPortfolio() {
+    const { data } = await sb.from('portfolio_items').select('*').order('created_at', { ascending: false });
+    document.getElementById('statPort').textContent = data?.length || 0;
+    document.getElementById('portBody').innerHTML = (data || []).map(p => `
+      <tr><td><img src="${p.image_url}" style="width:72px;height:48px;object-fit:cover;border-radius:6px;"></td>
+      <td>${p.title}</td><td>${p.category}</td>
+      <td><button class="btn btn-danger" onclick="delRow('portfolio_items','${p.id}',loadPortfolio)">Delete</button></td></tr>`).join('');
+  }
+  document.getElementById('portForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const file = document.getElementById('pFile').files[0];
+    if (!file) return;
+    const path = `${Date.now()}-${file.name.replace(/\s+/g,'_')}`;
+    const { error: upErr } = await sb.storage.from('portfolio').upload(path, file);
+    if (upErr) { document.getElementById('pMsg').textContent = upErr.message; return; }
+    const { data: urlData } = sb.storage.from('portfolio').getPublicUrl(path);
+    await sb.from('portfolio_items').insert({
+      title: document.getElementById('pTitle').value.trim(),
+      category: document.getElementById('pCat').value,
+      image_url: urlData.publicUrl
+    });
+    document.getElementById('pMsg').textContent = 'Uploaded live to gallery!';
+    e.target.reset(); loadPortfolio();
+  });
+
+  async function loadReviews() {
+    const { data } = await sb.from('reviews').select('*').order('created_at', { ascending: false });
+    document.getElementById('statRev').textContent = (data || []).filter(r => r.approved).length;
+    document.getElementById('revBody').innerHTML = (data || []).map(r => `
+      <tr><td>${r.client_name}<br><span style="color:var(--muted)">${r.source}</span></td>
+      <td>${'★'.repeat(r.rating)}</td><td>${r.review_text}</td>
+      <td><input type="checkbox" ${r.approved?'checked':''} onchange="toggleRev('${r.id}',this.checked)" style="width:auto;"></td>
+      <td><button class="btn btn-danger" onclick="delRow('reviews','${r.id}',loadReviews)">Del</button></td></tr>`).join('');
+  }
+  document.getElementById('revForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    await sb.from('reviews').insert({
+      client_name: document.getElementById('rName').value.trim(),
+      event_label: document.getElementById('rEvent').value.trim(),
+      rating: parseInt(document.getElementById('rRating').value, 10) || 5,
+      source: document.getElementById('rSource').value,
+      review_text: document.getElementById('rText').value.trim(),
+      approved: true
+    });
+    e.target.reset(); loadReviews();
+  });
+  window.toggleRev = async (id, approved) => { await sb.from('reviews').update({ approved }).eq('id', id); loadReviews(); };
+  window.delRow = async (table, id, cb) => { if (!confirm('Delete this item?')) return; await sb.from(table).delete().eq('id', id); cb(); };
+</script>
+</body>
+</html>
