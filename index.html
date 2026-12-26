@@ -3,294 +3,300 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Thinula Nethsuka Production — Photography, Cinema, Drone & Live Broadcast</title>
-  <meta name="description" content="Official website of Thinula Nethsuka Production. Led by Founder & CEO Thinula Nethsuka — Full HD, 4K & 8K photography, cinematography, droneography, and multi-camera live broadcasting across Sri Lanka." />
+  <title>Thinula Nethsuka Production — Photography, 4K/8K Cinema, Drone & Live Broadcast</title>
+  <meta name="description" content="Independent visual & multi-camera live broadcast studio led by Thinula Nethsuka in Gampaha, Sri Lanka. Full HD, 4K & 8K photography, cinematography, droneography & OBS live production island-wide." />
+  <meta property="og:title" content="Thinula Nethsuka Production" />
+  <meta property="og:description" content="Young Vision. Broadcast Precision. Photography, Cinema, Drone & Multi-Camera Live Broadcasting across Sri Lanka." />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://thinulanethsukaproduction.pages.dev/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700&family=Noto+Serif+Sinhala:wght@500;600;700&family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "PhotographyBusiness",
+    "name": "Thinula Nethsuka Production",
+    "url": "https://thinulanethsukaproduction.pages.dev/",
+    "telephone": "+94706888055",
+    "areaServed": "Sri Lanka",
+    "address": { "@type": "PostalAddress", "addressLocality": "Gampaha", "addressCountry": "LK" },
+    "sameAs": [
+      "https://www.facebook.com/thinulanethsukaproduction",
+      "https://www.instagram.com/thinulanethsukaproduction",
+      "https://www.youtube.com/@thinulanethsukaproduction"
+    ]
+  }
+  </script>
 </head>
 <body>
+  <noscript>Thinula Nethsuka Production — Photography, Cinematography, Droneography & Multi-Camera Live Broadcasting in Gampaha, Sri Lanka (Island-Wide). Contact +94 70 688 8055 on WhatsApp.</noscript>
 
-  <!-- Header -->
+  <!-- Navbar -->
   <header class="navbar" id="navbar">
     <div class="container nav-inner">
       <a href="#top" class="brand">
         <span class="brand-mark">TN</span>
-        <span class="brand-text">
+        <span>
           <span class="brand-name">Thinula Nethsuka</span>
           <span class="brand-sub">Production</span>
         </span>
       </a>
-      <nav aria-label="Primary Navigation">
+      <nav aria-label="Primary">
         <ul class="nav-links">
           <li><a href="#services" data-i18n="nav_services">Services</a></li>
           <li><a href="#packages" data-i18n="nav_packages">Packages</a></li>
-          <li><a href="#about" data-i18n="nav_about">About</a></li>
+          <li><a href="#about" data-i18n="nav_about">Founder</a></li>
           <li><a href="#portfolio" data-i18n="nav_portfolio">Portfolio</a></li>
           <li><a href="#reviews" data-i18n="nav_reviews">Reviews</a></li>
-          <li><a href="#availability" data-i18n="nav_availability">Dates</a></li>
+          <li><a href="albums.html" data-i18n="nav_albums">Client Albums</a></li>
         </ul>
       </nav>
       <div class="nav-actions">
         <button type="button" class="lang-toggle" id="langToggle">සිංහල</button>
         <a href="#quote" class="btn btn-primary btn-sm btn-quote-nav" data-i18n="nav_quote">Request Quote</a>
-        <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Open Menu">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Hero -->
+  <!-- Hero Slideshow -->
   <section class="hero" id="top">
-    <div class="container hero-grid">
-      <div>
-        <div class="hero-badge">
-          <span class="pulse-dot"></span>
-          <span data-i18n="hero_badge">Founder & CEO · Solo Production House</span>
-        </div>
-        <h1 class="hero-title">
-          <span data-i18n="hero_title_1">Young Vision.</span><br />
-          <span data-i18n="hero_title_2">Broadcast Precision.</span>
-        </h1>
-        <p class="hero-desc" data-i18n="hero_desc">
-          Led solely by Thinula Nethsuka — delivering Full HD, 4K & 8K visual production, editorial photography, droneography, and multi-camera live broadcasting across Sri Lanka.
-        </p>
-        <div class="hero-ctas">
-          <a href="#quote" class="btn btn-primary" data-i18n="hero_cta_quote">Request Quotation</a>
-          <a href="#packages" class="btn btn-outline" data-i18n="hero_cta_pkg">Explore Packages</a>
-          <a href="https://wa.me/94706888055" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" data-i18n="hero_cta_wa">WhatsApp Us</a>
-        </div>
-        <div class="res-badges">
-          <span class="res-badge">FULL HD</span>
-          <span class="res-badge">4K CINEMA</span>
-          <span class="res-badge">8K WORKFLOW</span>
-          <span class="res-badge">MULTI-CAM LIVE</span>
-        </div>
-      </div>
+    <div class="hero-slide active" style="background-image:url('images/thinula-director.jpg')"></div>
+    <div class="hero-slide" style="background-image:url('images/live-obs-desk.jpg')"></div>
+    <div class="hero-slide" style="background-image:url('images/gear-grass.jpg')"></div>
+    <div class="hero-slide" style="background-image:url('images/live-viewfinder.jpg')"></div>
+    <div class="hero-overlay"></div>
 
-      <div class="hero-visual">
-        <img src="images/thinula-director.jpg" alt="Thinula Nethsuka operating Sony broadcast camera on live production" />
-        <div class="hero-card-cap">
-          <div>
-            <strong>Thinula Nethsuka</strong>
-            <span>Founder & CEO · Technical Director</span>
-          </div>
-          <a href="https://instagram.com/thi.nula" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">@thi.nula</a>
-        </div>
+    <div class="container hero-content">
+      <div class="hero-badge" data-i18n="hero_badge">Founder & CEO · Solo Production House</div>
+      <h1 class="hero-title">
+        <span data-i18n="hero_title_1">Young Vision.</span><br />
+        <span class="gold-text" data-i18n="hero_title_2">Broadcast Precision.</span>
+      </h1>
+      <p class="hero-desc" data-i18n="hero_desc">
+        Thinula Nethsuka Production delivers Full HD, 4K & 8K photography, cinematography, droneography, and multi-camera live broadcasting across Sri Lanka.
+      </p>
+      <div class="hero-ctas">
+        <a href="#quote" class="btn btn-primary">Request Quotation</a>
+        <a href="#packages" class="btn btn-outline">Explore Packages</a>
+        <a href="https://wa.me/94706888055" target="_blank" rel="noopener" class="btn btn-whatsapp">WhatsApp Us</a>
+      </div>
+      <div class="res-badges">
+        <span class="res-badge">FULL HD</span>
+        <span class="res-badge">4K CINEMA</span>
+        <span class="res-badge">8K WORKFLOW</span>
+        <span class="res-badge">MULTI-CAM LIVE</span>
       </div>
     </div>
+    <div class="hero-controls" id="heroDots"></div>
   </section>
 
   <!-- Credentials Strip -->
-  <section class="cred-strip" aria-label="Experience and Credentials">
+  <section class="cred-strip">
     <div class="container cred-grid">
-      <div class="cred-item">
-        <strong>3–4+ Years</strong>
-        <span>Hands-on live & event experience</span>
-      </div>
-      <div class="cred-item">
-        <strong>Certified Craft</strong>
-        <span>Photography, Videography & Editing</span>
-      </div>
-      <div class="cred-item">
-        <strong>Full HD · 4K · 8K</strong>
-        <span>High-resolution delivery options</span>
-      </div>
-      <div class="cred-item">
-        <strong>Island-Wide</strong>
-        <span>Gampaha base · All Sri Lanka</span>
-      </div>
+      <div class="cred-item"><strong>3–4+ Years</strong><span>Hands-on live & event experience</span></div>
+      <div class="cred-item"><strong>Certified Craft</strong><span>Photography, Videography & Editing</span></div>
+      <div class="cred-item"><strong>Full HD · 4K · 8K</strong><span>High-resolution delivery options</span></div>
+      <div class="cred-item"><strong>Island-Wide</strong><span>Gampaha base · All Sri Lanka</span></div>
     </div>
   </section>
 
-  <!-- 4 Core Services -->
+  <!-- Active Offers (Shown automatically when published from Admin) -->
+  <section class="section hidden" id="offersSection">
+    <div class="container">
+      <div class="section-header center">
+        <span class="eyebrow">Limited Time</span>
+        <h2 class="section-title">Active Offers</h2>
+      </div>
+      <div class="offers-grid" id="offersGrid"></div>
+    </div>
+  </section>
+
+  <!-- 4 Core Services (Uniform 1200x800 3:2) -->
   <section class="section section-alt" id="services">
     <div class="container">
       <div class="section-header center">
-        <span class="eyebrow" data-i18n="services_eyebrow">Core Disciplines</span>
-        <h2 class="section-title" data-i18n="services_title">Built for Clarity at Every Resolution</h2>
-        <p class="section-subtitle" data-i18n="services_subtitle">All coverages are quoted individually based on hours, camera count, and resolution requirements — never one-size-fits-all pricing.</p>
+        <span class="eyebrow">Core Disciplines</span>
+        <h2 class="section-title">Photography, Cinema, Drone & Live</h2>
+        <p class="section-subtitle">Every production is quoted individually based on coverage hours, cameras, and resolution — zero fixed guesswork pricing.</p>
       </div>
-
       <div class="services-grid">
         <article class="service-card">
-          <div class="service-media">
-            <img src="images/gear-flatlay.jpg" alt="Sony A7 cameras with Sigma lenses and DJI gimbal" loading="lazy" />
-            <span class="service-tag">Photography</span>
-            <span class="service-res">RAW / Hi-Res</span>
+          <div class="media-32">
+            <img src="images/gear-grass.jpg" class="protected-photo" alt="Sony Alpha cameras and DJI gimbal on lush green lawn" loading="lazy" />
+            <span class="tag-tl">Photography</span><span class="tag-tr">Hi-Res RAW</span>
           </div>
           <div class="service-body">
             <h3>Photography</h3>
-            <p>Full-frame editorial coverage for weddings, portraits, cultural ceremonies, corporate functions, and private milestones with careful color grading and retouching.</p>
-            <a href="#quote" class="service-link">Request Quotation →</a>
+            <p>Full-frame editorial coverage for weddings, cultural ceremonies, corporate functions, and milestones with clean color grading.</p>
+            <a href="#quote" style="color:var(--emerald-bright);font-weight:600;font-size:.88rem;">Request Quotation →</a>
           </div>
         </article>
 
         <article class="service-card">
-          <div class="service-media">
-            <img src="images/live-viewfinder.jpg" alt="Broadcast camera viewfinder during ceremony filming" loading="lazy" />
-            <span class="service-tag">Videography</span>
-            <span class="service-res">Full HD / 4K / 8K</span>
+          <div class="media-32">
+            <img src="images/live-viewfinder.jpg" class="protected-photo" alt="Cinema viewfinder during event filming" loading="lazy" />
+            <span class="tag-tl">Videography</span><span class="tag-tr">Full HD / 4K / 8K</span>
           </div>
           <div class="service-body">
             <h3>Videography & Cinema</h3>
-            <p>Story-focused event films, highlight edits, documentaries, and vertical social reels shot on stabilized cinema rigs in Full HD, 4K, or 8K workflows.</p>
-            <a href="#quote" class="service-link">Request Quotation →</a>
+            <p>Highlight films, documentaries, and vertical social reels shot on stabilized rigs in Full HD, 4K, or 8K workflows.</p>
+            <a href="#quote" style="color:var(--emerald-bright);font-weight:600;font-size:.88rem;">Request Quotation →</a>
           </div>
         </article>
 
         <article class="service-card">
-          <div class="service-media">
-            <img src="images/live-camera-4.jpg" alt="Live camera operator capturing event stage" loading="lazy" />
-            <span class="service-tag">Droneography</span>
-            <span class="service-res">4K / 8K Aerial</span>
+          <div class="media-32">
+            <img src="images/live-camera-4.jpg" class="protected-photo" alt="Live camera operator capturing ceremony" loading="lazy" />
+            <span class="tag-tl">Droneography</span><span class="tag-tr">4K / 8K Aerial</span>
           </div>
           <div class="service-body">
             <h3>Droneography</h3>
-            <p>Sweeping aerial views for outdoor venues, peraheras, celebrations, and architecture — operated strictly under weather safety and CAASL/property permit guidelines.</p>
-            <a href="#quote" class="service-link">Request Quotation →</a>
+            <p>Sweeping aerial views for venues, peraheras, and outdoor celebrations under strict weather safety and CAASL/property permit rules.</p>
+            <a href="#quote" style="color:var(--emerald-bright);font-weight:600;font-size:.88rem;">Request Quotation →</a>
           </div>
         </article>
 
         <article class="service-card">
-          <div class="service-media">
-            <img src="images/live-obs-desk.jpg" alt="OBS Studio multi-camera live broadcast setup" loading="lazy" />
-            <span class="service-tag">Live Broadcasting</span>
-            <span class="service-res">Multi-Cam OBS</span>
+          <div class="media-32">
+            <img src="images/live-obs-desk.jpg" class="protected-photo" alt="OBS Studio live broadcast switching workstation" loading="lazy" />
+            <span class="tag-tl">Live Broadcasting</span><span class="tag-tr">Multi-Cam OBS</span>
           </div>
           <div class="service-body">
             <h3>Live Broadcasting</h3>
-            <p>Direct multi-camera switching, OBS broadcast engineering, mixer-fed audio integration, and dependable Full HD/4K streaming to YouTube and Facebook.</p>
-            <a href="#quote" class="service-link">Request Quotation →</a>
+            <p>Direct multi-camera switching, OBS engineering, mixer audio capture, and HD/4K streaming to YouTube or Facebook.</p>
+            <a href="#quote" style="color:var(--emerald-bright);font-weight:600;font-size:.88rem;">Request Quotation →</a>
           </div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- Interactive Package Explorer (Tabs + Detail View + Back Button) -->
+  <!-- Interactive Package Explorer + Comparison Table -->
   <section class="section" id="packages">
     <div class="container">
       <div class="section-header center">
-        <span class="eyebrow" data-i18n="pkg_eyebrow">Tailored Collections</span>
-        <h2 class="section-title" data-i18n="pkg_title">Packages & Coverage Options</h2>
-        <p class="section-subtitle" data-i18n="pkg_subtitle">Select a collection tab, then click any package to inspect full inclusions. All packages are quoted on request via WhatsApp.</p>
+        <span class="eyebrow">Tailored Collections</span>
+        <h2 class="section-title">Packages & Coverage Options</h2>
+        <p class="section-subtitle">Choose Wedding Collection or General Events, then click any package to see full inclusions and request a quote.</p>
       </div>
-
       <div class="pkg-tabs-wrap">
-        <div class="pkg-tabs" role="tablist">
-          <button type="button" class="pkg-tab active" data-collection="wedding" data-i18n="tab_wedding">Wedding Collection</button>
-          <button type="button" class="pkg-tab" data-collection="general" data-i18n="tab_general">General Events</button>
+        <div class="pkg-tabs">
+          <button type="button" class="pkg-tab active" data-collection="wedding">Wedding Collection</button>
+          <button type="button" class="pkg-tab" data-collection="general">General Events</button>
         </div>
       </div>
-
       <div class="pkg-grid" id="pkgGrid"></div>
       <div class="pkg-detail hidden" id="pkgDetail"></div>
+
+      <div class="compare-wrap">
+        <table class="compare-table">
+          <thead><tr><th>Feature</th><th>Silver</th><th>Gold</th><th>Platinum</th></tr></thead>
+          <tbody>
+            <tr><td>Resolution Workflow</td><td>Full HD / 4K</td><td>4K Cinema</td><td>4K / 8K Option</td></tr>
+            <tr><td>Photography & Grading</td><td>Included</td><td>Extended</td><td>Flagship Multi-Angle</td></tr>
+            <tr><td>Highlight Film & Reels</td><td>Highlight</td><td>Film + Reel</td><td>Film + Doc + Express Reels</td></tr>
+            <tr><td>Drone / Live Broadcast</td><td>Optional Add-on</td><td>Optional Add-on</td><td>Customizable Bundle</td></tr>
+            <tr><td>Pricing</td><td><em>Request Quote</em></td><td><em>Request Quote</em></td><td><em>Request Quote</em></td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </section>
 
-  <!-- About / Founder & CEO -->
+  <!-- Scrolling Announcement Marquee (Directly Above Founder) -->
+  <div class="tn-marquee-wrap hidden" id="announcementBar">
+    <div class="tn-marquee-track" id="marqueeTrack"></div>
+  </div>
+
+  <!-- Founder & CEO + 5-Step Process -->
   <section class="section section-alt" id="about">
-    <div class="container about-grid">
-      <div class="about-frame">
-        <img src="images/thinula-director.jpg" alt="Thinula Nethsuka directing live broadcast cameras" loading="lazy" />
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-frame media-32">
+          <img src="images/thinula-director.jpg" class="protected-photo" alt="Thinula Nethsuka directing live broadcast cameras" loading="lazy" />
+        </div>
+        <div>
+          <span class="eyebrow">Founder & CEO</span>
+          <h2 class="section-title">Thinula Nethsuka</h2>
+          <p style="color:var(--text-muted);" data-i18n="about_desc">
+            I am Thinula Nethsuka — Founder & CEO driving Thinula Nethsuka Production. With 3–4+ years of hands-on experience and certified training in Photography, Videography, and Editing, I bring young energy and disciplined broadcast precision to every event.
+          </p>
+          <div class="cert-row">
+            <div class="cert-card"><strong>Certified</strong><span>Photography</span></div>
+            <div class="cert-card"><strong>Certified</strong><span>Videography</span></div>
+            <div class="cert-card"><strong>Certified</strong><span>Video Editing</span></div>
+          </div>
+          <div class="social-row">
+            <a href="https://wa.me/94706888055" target="_blank" rel="noopener" class="soc-pill soc-wa">WhatsApp</a>
+            <a href="https://www.facebook.com/thinulanethsukaproduction" target="_blank" rel="noopener" class="soc-pill soc-fb">Facebook</a>
+            <a href="https://www.instagram.com/thinulanethsukaproduction" target="_blank" rel="noopener" class="soc-pill soc-ig">Instagram</a>
+            <a href="https://www.youtube.com/@thinulanethsukaproduction" target="_blank" rel="noopener" class="soc-pill soc-yt">YouTube</a>
+          </div>
+        </div>
       </div>
 
-      <div>
-        <span class="eyebrow" data-i18n="about_eyebrow">Founder & CEO</span>
-        <h2 class="section-title">Thinula Nethsuka</h2>
-        <p style="color: var(--text-muted); font-size: 1rem; margin-bottom: 22px;" data-i18n="about_desc">
-          I am Thinula Nethsuka — the Founder & CEO driving Thinula Nethsuka Production. With 3–4+ years of hands-on experience in both live broadcast engineering and creative visual storytelling, I bring young energy, certified technical discipline, and calm execution to every camera, switcher, and shoot.
-        </p>
-
-        <div class="cert-row">
-          <div class="cert-card">
-            <strong>Certified</strong>
-            <span>Photography</span>
-          </div>
-          <div class="cert-card">
-            <strong>Certified</strong>
-            <span>Videography</span>
-          </div>
-          <div class="cert-card">
-            <strong>Certified</strong>
-            <span>Video Editing</span>
-          </div>
-        </div>
-
-        <div class="skill-tags">
-          <span class="skill-tag">Multi-Camera Switching</span>
-          <span class="skill-tag">OBS Engineering</span>
-          <span class="skill-tag">Live Telecast Direction</span>
-          <span class="skill-tag">Sony Alpha Systems</span>
-          <span class="skill-tag">Color Grading & Editing</span>
-        </div>
-
-        <div style="display:flex;flex-wrap:wrap;gap:12px;">
-          <a href="tel:+94706888055" class="btn btn-outline">070 688 8055</a>
-          <a href="https://wa.me/94706888055" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">WhatsApp Direct</a>
-          <a href="https://instagram.com/thi.nula" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Instagram</a>
-        </div>
+      <div class="process-grid">
+        <div class="step-card"><div class="step-num">01</div><h4>Inquiry & Date</h4><p>Check live calendar and send event specs.</p></div>
+        <div class="step-card"><div class="step-num">02</div><h4>Quote & Confirm</h4><p>Receive tailored WhatsApp quotation.</p></div>
+        <div class="step-card"><div class="step-num">03</div><h4>Coverage</h4><p>On-site shoot or multi-cam live broadcast.</p></div>
+        <div class="step-card"><div class="step-num">04</div><h4>Edit & Select</h4><p>Grading, proofing & private client album.</p></div>
+        <div class="step-card"><div class="step-num">05</div><h4>Final Delivery</h4><p>High-resolution digital & master archive.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- Real Portfolio Gallery -->
+  <!-- Portfolio Gallery -->
   <section class="section" id="portfolio">
     <div class="container">
       <div class="section-header center">
-        <span class="eyebrow" data-i18n="portfolio_eyebrow">Real Frames · Zero Stock</span>
-        <h2 class="section-title" data-i18n="portfolio_title">Selected Work & Gear</h2>
-        <p class="section-subtitle" data-i18n="portfolio_subtitle">Authentic frames captured on real Sri Lankan productions and live broadcast setups.</p>
+        <span class="eyebrow">Real Frames · 3:2 Uniform</span>
+        <h2 class="section-title">Selected Work & Gear</h2>
       </div>
-
       <div class="filter-bar">
         <button type="button" class="filter-btn active" data-filter="all">All</button>
         <button type="button" class="filter-btn" data-filter="live">Live Broadcast</button>
         <button type="button" class="filter-btn" data-filter="ceremony">Ceremonies</button>
-        <button type="button" class="filter-btn" data-filter="camera">Cinema Gear</button>
+        <button type="button" class="filter-btn" data-filter="camera">Gear</button>
       </div>
-
       <div class="portfolio-grid" id="portfolioGrid">
         <div class="portfolio-item" data-category="live">
-          <img src="images/thinula-director.jpg" alt="Thinula Nethsuka live camera direction" loading="lazy" />
-          <div class="portfolio-caption">
-            <span>Live Broadcast</span>
-            <h4>Multi-Camera Direction</h4>
-          </div>
+          <img src="images/thinula-director.jpg" class="protected-photo" alt="Thinula Nethsuka live camera direction" loading="lazy" />
+          <div class="portfolio-caption"><span>Live Broadcast</span><h4>Multi-Cam Direction</h4></div>
         </div>
         <div class="portfolio-item" data-category="live">
-          <img src="images/live-obs-desk.jpg" alt="OBS live streaming workstation" loading="lazy" />
-          <div class="portfolio-caption">
-            <span>Live Broadcast</span>
-            <h4>OBS Switching Rig</h4>
-          </div>
+          <img src="images/live-obs-desk.jpg" class="protected-photo" alt="OBS switching desk" loading="lazy" />
+          <div class="portfolio-caption"><span>Live Broadcast</span><h4>OBS Switching Rig</h4></div>
         </div>
         <div class="portfolio-item" data-category="ceremony">
-          <img src="images/live-camera-4.jpg" alt="Camera 4 live ceremony coverage" loading="lazy" />
-          <div class="portfolio-caption">
-            <span>Ceremonies</span>
-            <h4>Live Cam 04 Feed</h4>
-          </div>
+          <img src="images/live-camera-4.jpg" class="protected-photo" alt="Live camera 4 ceremony" loading="lazy" />
+          <div class="portfolio-caption"><span>Ceremonies</span><h4>Live Cam 04 Feed</h4></div>
         </div>
         <div class="portfolio-item" data-category="ceremony">
-          <img src="images/live-viewfinder.jpg" alt="Camera viewfinder during Buddhist ceremony" loading="lazy" />
-          <div class="portfolio-caption">
-            <span>Ceremonies</span>
-            <h4>Viewfinder Precision</h4>
-          </div>
+          <img src="images/live-viewfinder.jpg" class="protected-photo" alt="Viewfinder precision" loading="lazy" />
+          <div class="portfolio-caption"><span>Ceremonies</span><h4>Viewfinder Framing</h4></div>
         </div>
         <div class="portfolio-item" data-category="camera">
-          <img src="images/gear-flatlay.jpg" alt="Sony Alpha cameras, Sigma lenses and DJI gimbal" loading="lazy" />
-          <div class="portfolio-caption">
-            <span>Cinema Gear</span>
-            <h4>Sony Alpha & Gimbal Kit</h4>
-          </div>
+          <img src="images/gear-grass.jpg" class="protected-photo" alt="Sony Alpha cameras and gimbal on green grass" loading="lazy" />
+          <div class="portfolio-caption"><span>Gear</span><h4>Sony Alpha & Gimbal</h4></div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- Films & Reels (Populated live from Admin) -->
+  <section class="section section-alt hidden" id="videosSection">
+    <div class="container">
+      <div class="section-header center">
+        <span class="eyebrow">Motion & Highlights</span>
+        <h2 class="section-title">Films & Reels</h2>
+      </div>
+      <div class="services-grid" id="videosGrid"></div>
     </div>
   </section>
 
@@ -298,14 +304,18 @@
   <section class="section section-alt" id="reviews">
     <div class="container">
       <div class="section-header center">
-        <span class="eyebrow" data-i18n="rev_eyebrow">Google & Client Feedback</span>
-        <h2 class="section-title" data-i18n="rev_title">Verified Client Reviews</h2>
-        <p class="section-subtitle" data-i18n="rev_subtitle">Only genuine, admin-verified reviews are published here.</p>
+        <span class="eyebrow">Google & Client Feedback</span>
+        <h2 class="section-title">Verified Client Reviews</h2>
+        <p class="section-subtitle">Genuine reviews approved in real time through our studio portal.</p>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px;">
+          <button type="button" class="btn btn-primary btn-sm" id="openReviewBtn">Write a Review</button>
+          <a href="https://www.google.com/search?q=Thinula+Nethsuka+Production+Gampaha" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Google Reviews ↗</a>
+        </div>
       </div>
       <div id="reviewsContainer">
         <div class="reviews-empty">
-          <strong style="display:block;color:#fff;margin-bottom:6px;">Verified Reviews Loading Soon</strong>
-          Genuine Google & client reviews approved in the Admin Panel appear here automatically via live Supabase sync.
+          <strong style="color:#fff;display:block;margin-bottom:4px;">Verified Reviews Will Appear Here</strong>
+          Approved Google & client reviews sync automatically from the Admin Panel.
         </div>
       </div>
     </div>
@@ -315,116 +325,94 @@
   <section class="section" id="availability">
     <div class="container">
       <div class="section-header center">
-        <span class="eyebrow" data-i18n="cal_eyebrow">Live Schedule</span>
-        <h2 class="section-title" data-i18n="cal_title">Date Availability</h2>
-        <p class="section-subtitle" data-i18n="cal_subtitle">Sri Lanka time (Asia/Colombo). Click an available green date to pre-fill your quotation request.</p>
+        <span class="eyebrow">Live Schedule</span>
+        <h2 class="section-title">Date Availability</h2>
+        <p class="section-subtitle">Sri Lanka time (Asia/Colombo). Click an available green date to pre-fill your quotation.</p>
       </div>
       <div class="calendar-wrap">
         <div class="calendar-top">
-          <button type="button" class="cal-nav-btn" id="prevMonth" aria-label="Previous Month">‹</button>
-          <div class="calendar-month" id="calMonth">December 2026</div>
-          <button type="button" class="cal-nav-btn" id="nextMonth" aria-label="Next Month">›</button>
+          <button type="button" class="cal-nav-btn" id="prevMonth">‹</button>
+          <strong id="calMonth" style="font-family:var(--font-display);font-size:1.35rem;">December 2026</strong>
+          <button type="button" class="cal-nav-btn" id="nextMonth">›</button>
         </div>
         <div class="cal-weekdays"><div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div></div>
         <div class="cal-days" id="calDays"></div>
-        <div class="cal-legend">
-          <span class="legend-item"><span class="legend-dot available"></span>Available</span>
-          <span class="legend-item"><span class="legend-dot tentative"></span>Tentative</span>
-          <span class="legend-item"><span class="legend-dot booked"></span>Booked</span>
-        </div>
       </div>
     </div>
   </section>
 
-  <!-- Quotation Request Form -->
+  <!-- Quotation / Booking Form -->
   <section class="section section-alt" id="quote">
     <div class="container">
       <div class="section-header center">
-        <span class="eyebrow" data-i18n="quote_eyebrow">Custom Quotation</span>
-        <h2 class="section-title" data-i18n="quote_title">Request Your Tailored Quote</h2>
-        <p class="section-subtitle" data-i18n="quote_subtitle">No fixed prices displayed — submit your event specs to receive a direct quotation on WhatsApp (+94 70 688 8055).</p>
+        <span class="eyebrow">Custom Quotation</span>
+        <h2 class="section-title">Request Your Tailored Quote</h2>
+        <p class="section-subtitle">Saved live to our studio desk and prepared for instant WhatsApp confirmation (+94 70 688 8055).</p>
       </div>
-
       <div class="quote-layout">
-        <div class="quote-info-card">
-          <h3 style="color:#fff;margin-bottom:10px;">Direct Contact</h3>
-          <p style="color:var(--text-muted);font-size:0.92rem;">Every quotation is prepared directly by Thinula Nethsuka based on your exact requirements.</p>
-          <div class="info-list">
-            <div class="info-row"><strong>Base Location</strong><span>Gampaha, Sri Lanka · Island-Wide</span></div>
-            <div class="info-row"><strong>Phone & WhatsApp</strong><a href="tel:+94706888055">070 688 8055 (+94 70 688 8055)</a></div>
-            <div class="info-row"><strong>Instagram</strong><a href="https://instagram.com/thi.nula" target="_blank" rel="noopener noreferrer">@thi.nula</a></div>
-            <div class="info-row"><strong>Email</strong><a href="mailto:info@thinulanethsukaproduction.lk">info@thinulanethsukaproduction.lk</a></div>
+        <div class="quote-card">
+          <h3 style="margin-bottom:8px;">Direct Studio Contact</h3>
+          <p style="color:var(--text-muted);font-size:.9rem;margin-bottom:18px;">Gampaha, Sri Lanka · Island-Wide Service</p>
+          <p style="font-size:.92rem;margin-bottom:8px;"><strong>Phone / WhatsApp:</strong> <a href="tel:+94706888055" style="color:var(--emerald-bright);">070 688 8055</a></p>
+          <p style="font-size:.92rem;margin-bottom:18px;"><strong>Email:</strong> info@thinulanethsukaproduction.lk</p>
+          <div class="social-row">
+            <a href="https://www.facebook.com/thinulanethsukaproduction" target="_blank" rel="noopener" class="soc-pill soc-fb">Facebook</a>
+            <a href="https://www.instagram.com/thinulanethsukaproduction" target="_blank" rel="noopener" class="soc-pill soc-ig">Instagram</a>
+            <a href="https://www.youtube.com/@thinulanethsukaproduction" target="_blank" rel="noopener" class="soc-pill soc-yt">YouTube</a>
           </div>
         </div>
 
-        <form class="quote-form" id="quoteForm">
+        <form class="quote-card" id="quoteForm">
           <div class="form-grid">
-            <div class="form-group">
-              <label for="fullName">Full Name *</label>
-              <input type="text" id="fullName" required placeholder="Your name" />
-            </div>
-            <div class="form-group">
-              <label for="phone">Contact Number *</label>
-              <input type="tel" id="phone" required placeholder="07X XXX XXXX" />
-            </div>
-            <div class="form-group">
-              <label for="email">Email (Optional)</label>
-              <input type="email" id="email" placeholder="you@example.com" />
-            </div>
-            <div class="form-group">
-              <label for="eventType">Event Type *</label>
+            <div class="form-group"><label>Full Name *</label><input type="text" id="fullName" required /></div>
+            <div class="form-group"><label>Contact Number *</label><input type="tel" id="phone" required placeholder="07X XXX XXXX" /></div>
+            <div class="form-group"><label>Email (Optional)</label><input type="email" id="email" /></div>
+            <div class="form-group"><label>Event Type *</label>
               <select id="eventType" required>
-                <option value="Wedding / Homecoming">Wedding / Homecoming</option>
-                <option value="Multi-Camera Live Broadcast">Multi-Camera Live Broadcast</option>
-                <option value="Cultural / Religious Ceremony">Cultural / Religious Ceremony</option>
-                <option value="School / Academic Function">School / Academic Function</option>
-                <option value="Corporate / Summit">Corporate / Summit</option>
-                <option value="Birthday / Family Event">Birthday / Family Event</option>
-                <option value="Concert / DJ Night">Concert / DJ Night</option>
-                <option value="House Warming / Opening">House Warming / Opening</option>
+                <option>Wedding / Homecoming</option>
+                <option>Multi-Camera Live Broadcast</option>
+                <option>Cultural / Religious Ceremony</option>
+                <option>School / Academic Function</option>
+                <option>Corporate / Summit</option>
+                <option>Birthday / Family Event</option>
+                <option>Concert / DJ Night</option>
+                <option>Other Event</option>
               </select>
             </div>
-            <div class="form-group">
-              <label for="packageName">Selected Package</label>
-              <input type="text" id="packageName" placeholder="e.g., Gold Coverage or Custom" />
+            <div class="form-group full hidden" id="customEventWrap"><label>Specify Event Type *</label><input type="text" id="customEvent" placeholder="Describe your event..." /></div>
+            <div class="form-group"><label>Package</label><input type="text" id="packageName" placeholder="Silver / Gold / Platinum / Custom" /></div>
+            <div class="form-group"><label>Resolution</label>
+              <select id="resolution"><option>Full HD (1080p)</option><option>4K Cinema</option><option>8K Workflow</option><option>Discuss on WhatsApp</option></select>
             </div>
-            <div class="form-group">
-              <label for="resolution">Preferred Resolution</label>
-              <select id="resolution">
-                <option value="Full HD (1080p)">Full HD (1080p)</option>
-                <option value="4K Cinema">4K Cinema</option>
-                <option value="8K Workflow">8K Workflow</option>
-                <option value="Discuss on WhatsApp">Discuss on WhatsApp</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="eventDate">Event Date *</label>
-              <input type="date" id="eventDate" required />
-            </div>
-            <div class="form-group">
-              <label for="location">Location / City *</label>
-              <input type="text" id="location" required placeholder="e.g., Gampaha, Colombo" />
-            </div>
-            <div class="form-group full">
-              <label>Services Needed</label>
+            <div class="form-group"><label>Event Date *</label><input type="date" id="eventDate" required /></div>
+            <div class="form-group"><label>Location / City *</label><input type="text" id="location" required /></div>
+            <div class="form-group full"><label>Services</label>
               <div class="checkbox-row">
                 <label class="check-pill"><input type="checkbox" name="services" value="Photography" /> Photography</label>
                 <label class="check-pill"><input type="checkbox" name="services" value="Videography" /> Videography</label>
                 <label class="check-pill"><input type="checkbox" name="services" value="Droneography" /> Droneography</label>
-                <label class="check-pill"><input type="checkbox" name="services" value="Live Broadcasting" checked /> Live Broadcasting</label>
+                <label class="check-pill"><input type="checkbox" name="services" value="Live Broadcasting" checked /> Live Broadcast</label>
               </div>
             </div>
-            <div class="form-group full">
-              <label for="notes">Additional Details</label>
-              <textarea id="notes" placeholder="Event duration, camera angles, streaming platform, venue power/internet info..."></textarea>
-            </div>
+            <div class="form-group full"><label>Notes</label><textarea id="notes" rows="3"></textarea></div>
           </div>
-          <div class="form-actions">
-            <button type="submit" class="btn btn-primary">Send Quotation Request via WhatsApp</button>
+          <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="submit" class="btn btn-primary">Submit & Open WhatsApp</button>
             <button type="reset" class="btn btn-outline">Clear</button>
           </div>
-          <p class="form-status" id="formStatus"></p>
         </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-header center"><span class="eyebrow">Questions</span><h2 class="section-title">FAQ</h2></div>
+      <div class="faq-list">
+        <div class="faq-item"><button class="faq-q">How are packages priced?<span>+</span></button><div class="faq-a"><div class="faq-a-inner">No fixed prices are listed publicly. Every quote is tailored per event hours, resolution (Full HD / 4K / 8K), and camera count via WhatsApp (+94 70 688 8055).</div></div></div>
+        <div class="faq-item"><button class="faq-q">Do you cover events island-wide?<span>+</span></button><div class="faq-a"><div class="faq-a-inner">Yes — based in Gampaha and covering all regions of Sri Lanka.</div></div></div>
+        <div class="faq-item"><button class="faq-q">How do private Client Albums work?<span>+</span></button><div class="faq-a"><div class="faq-a-inner">After your event, visit Client Albums and unlock your protected gallery using the PIN provided by Thinula.</div></div></div>
       </div>
     </div>
   </section>
@@ -434,36 +422,12 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <div class="brand" style="margin-bottom:14px;">
-            <span class="brand-mark">TN</span>
-            <span class="brand-text">
-              <span class="brand-name">Thinula Nethsuka</span>
-              <span class="brand-sub">Production</span>
-            </span>
-          </div>
-          <p style="color:var(--text-muted);font-size:0.9rem;max-width:340px;">Independent visual & multi-camera live broadcast production studio directed by Thinula Nethsuka in Gampaha, Sri Lanka.</p>
+          <div class="brand" style="margin-bottom:12px;"><span class="brand-mark">TN</span><span><span class="brand-name">Thinula Nethsuka</span><span class="brand-sub">Production</span></span></div>
+          <p style="color:var(--text-muted);font-size:.88rem;max-width:340px;">Independent visual & multi-camera live broadcast studio in Gampaha, Sri Lanka · Island-Wide Service.</p>
         </div>
-        <div>
-          <h4>Explore</h4>
-          <ul class="footer-links">
-            <li><a href="#services">Services</a></li>
-            <li><a href="#packages">Packages</a></li>
-            <li><a href="#about">About Thinula</a></li>
-            <li><a href="#portfolio">Portfolio</a></li>
-            <li><a href="#availability">Availability</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Contact</h4>
-          <ul class="footer-links">
-            <li><a href="tel:+94706888055">070 688 8055</a></li>
-            <li><a href="https://wa.me/94706888055" target="_blank" rel="noopener noreferrer">WhatsApp: +94 70 688 8055</a></li>
-            <li><a href="https://instagram.com/thi.nula" target="_blank" rel="noopener noreferrer">Instagram: @thi.nula</a></li>
-            <li><a href="admin.html" style="opacity:0.65;">Admin Portal</a></li>
-          </ul>
-        </div>
+        <div><h4>Quick Links</h4><ul class="footer-links"><li><a href="#services">Services</a></li><li><a href="#packages">Packages</a></li><li><a href="#portfolio">Portfolio</a></li><li><a href="albums.html">Client Albums</a></li></ul></div>
+        <div><h4>Connect</h4><ul class="footer-links"><li><a href="tel:+94706888055">070 688 8055</a></li><li><a href="https://www.facebook.com/thinulanethsukaproduction" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.instagram.com/thinulanethsukaproduction" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.youtube.com/@thinulanethsukaproduction" target="_blank" rel="noopener">YouTube</a></li></ul></div>
       </div>
-
       <div class="footer-bottom">
         <span>© 2026 Thinula Nethsuka Production. All rights reserved.</span>
         <span>Gampaha, Sri Lanka · Island-Wide</span>
@@ -472,19 +436,41 @@
     </div>
   </footer>
 
-  <!-- Lightbox -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
-    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
-    <div class="lightbox-inner">
-      <img id="lightboxImg" src="" alt="" />
-      <p class="lightbox-cap" id="lightboxCap"></p>
+  <!-- Write a Review Modal -->
+  <div class="modal" id="reviewModal">
+    <div class="modal-box">
+      <button type="button" id="closeReviewBtn" style="position:absolute;top:14px;right:16px;background:none;border:none;font-size:1.4rem;cursor:pointer;">×</button>
+      <h3 style="font-family:var(--font-display);margin-bottom:6px;">Write a Review</h3>
+      <p style="font-size:.85rem;color:var(--text-muted);margin-bottom:16px;">Reviews go live after verification by Thinula.</p>
+      <form id="publicReviewForm">
+        <div class="form-group" style="margin-bottom:10px;"><label>Your Name *</label><input type="text" id="prName" required /></div>
+        <div class="form-group" style="margin-bottom:10px;"><label>Event Type</label><input type="text" id="prEvent" placeholder="e.g., Wedding / Live Broadcast" /></div>
+        <div class="form-group" style="margin-bottom:10px;"><label>Rating</label><select id="prRating"><option value="5">5 Stars ★★★★★</option><option value="4">4 Stars ★★★★</option><option value="3">3 Stars ★★★</option></select></div>
+        <div class="form-group" style="margin-bottom:14px;"><label>Your Feedback *</label><textarea id="prText" rows="3" required></textarea></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Submit Review</button>
+      </form>
     </div>
   </div>
 
-  <!-- Floating WhatsApp -->
-  <a href="https://wa.me/94706888055" target="_blank" rel="noopener noreferrer" class="wa-float" aria-label="Chat on WhatsApp">
+  <!-- Zoomable Protected Lightbox -->
+  <div class="modal" id="lightbox">
+    <div class="lb-controls">
+      <button type="button" class="lb-btn" id="lbZoomOut">−</button>
+      <button type="button" class="lb-btn" id="lbReset">Reset</button>
+      <button type="button" class="lb-btn" id="lbZoomIn">+</button>
+      <button type="button" class="lb-btn" id="lbClose">×</button>
+    </div>
+    <div style="text-align:center;">
+      <div class="lb-img-wrap"><img id="lbImg" class="protected-photo" src="" alt="" /></div>
+      <p id="lbCap" style="margin-top:10px;color:#e5e7eb;font-size:.9rem;"></p>
+    </div>
+  </div>
+
+  <button type="button" class="top-float" id="topBtn" aria-label="Scroll to top">↑</button>
+  <a href="https://wa.me/94706888055" target="_blank" rel="noopener" class="wa-float" aria-label="WhatsApp">
     <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
   </a>
+  <div class="toast" id="toast"></div>
 
   <script src="js/config.js"></script>
   <script src="js/app.js"></script>

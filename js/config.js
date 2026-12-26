@@ -1,23 +1,21 @@
 /* =====================================================================
-   Thinula Nethsuka Production — Site & Supabase Configuration
-   Connected to live Supabase project.
-   SECURITY: NEVER put your service_role secret key in this file!
+   Thinula Nethsuka Production — v3.0 Site & Supabase Live Sync Config
+   SECURITY: Never put your service_role / sb_secret_ key here!
    ===================================================================== */
 
 window.TN_CONFIG = {
+  BRAND_NAME: 'Thinula Nethsuka Production',
+  CITY: 'Gampaha, Sri Lanka',
   WHATSAPP_NUMBER: '94706888055',
   DISPLAY_PHONE: '070 688 8055',
-  EMAIL: 'info@thinulanethsukaproduction.lk', // Placeholder — replace with your real email
-  INSTAGRAM_URL: 'https://instagram.com/thi.nula',
-  FACEBOOK_URL: '',   // Add your Facebook URL when ready
-  YOUTUBE_URL: '',    // Add your YouTube URL when ready
-  TIKTOK_URL: '',     // Add your TikTok URL when ready
+  EMAIL: 'info@thinulanethsukaproduction.lk', // Placeholder — swap with real email
+  INSTAGRAM_URL: 'https://www.instagram.com/thinulanethsukaproduction',
+  FACEBOOK_URL: 'https://www.facebook.com/thinulanethsukaproduction',
+  YOUTUBE_URL: 'https://www.youtube.com/@thinulanethsukaproduction',
+  TIKTOK_URL: '',
+  GOOGLE_REVIEWS_URL: 'https://www.google.com/search?q=Thinula+Nethsuka+Production+Gampaha',
 
-  // Supabase connection (Live Sync & Admin Panel)
+  // Live Supabase Project (Realtime WebSocket Sync)
   SUPABASE_URL: 'https://ixfyfztdmldmptbuamml.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_scnlJyoWcL11YxAhnNsJcA_Mn8-v8pI',
-
-  // Local fallback dates when Supabase is not connected yet (format: 'YYYY-MM-DD')
-  FALLBACK_BOOKED_DATES: [],
-  FALLBACK_TENTATIVE_DATES: []
 };
