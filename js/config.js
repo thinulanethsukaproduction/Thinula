@@ -1,7 +1,6 @@
 /* =====================================================================
    Thinula Nethsuka Production — Site & Supabase Configuration
-   Paste your Supabase Project URL and public Anon Key below to enable
-   live database sync & Admin Panel (admin.html).
+   Connected to live Supabase project.
    SECURITY: NEVER put your service_role secret key in this file!
    ===================================================================== */
 
@@ -14,9 +13,9 @@ window.TN_CONFIG = {
   YOUTUBE_URL: '',    // Add your YouTube URL when ready
   TIKTOK_URL: '',     // Add your TikTok URL when ready
 
-  // Supabase connection (leave blank to run in offline/static mode)
-  SUPABASE_URL: '',       // e.g. 'https://your-project-id.supabase.co'
-  SUPABASE_ANON_KEY: '',  // e.g. 'eyJhbGciOi...' (public anon key only)
+  // Supabase connection (Live Sync & Admin Panel)
+  SUPABASE_URL: 'https://ixfyfztdmldmptbuamml.supabase.co',
+  SUPABASE_ANON_KEY: 'sb_publishable_scnlJyoWcL11YxAhnNsJcA_Mn8-v8pI',
 
   // Local fallback dates when Supabase is not connected yet (format: 'YYYY-MM-DD')
   FALLBACK_BOOKED_DATES: [],
